@@ -5,59 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>화재 확산 추론 데모</title>
 <!--
-  전통시장 화재 확산 추론 데모 — 단일 파일 (외부 라이브러리 없음, 더블클릭으로 열림)
+  전통시장 화재 확산 추론 데모 — 저장된 시나리오 보기 (단일 파일, 외부 라이브러리 없음, 더블클릭으로 열림)
+  화면 구성은 웹 서비스 화면(demo_webservice/web/index.html)과 같다 (2026-12-03). 다른 점은 조건을 넣어 계산하는 대신
+  requests · results 폴더에 저장된 시나리오를 골라 본다는 것 — 왼쪽의 발화 위치 · 기상은 고른 시나리오의 조건(읽기 전용).
 
   폴더 구조
     demo_html/
     ├ index.html                     ← 이 파일
-    ├ building/space_data.json(.js)  공간정보      code\demo_data_builder> python make_demo_html.py --space-only
-    ├ requests/<id>.json  + _bundle.js  추론 입력  code\inference> python make_request.py …
-    └ results/<id>_result.json + _bundle.js  추론 출력  code\inference> python infer.py … / make_request.py … --run
+    ├ building/space_data.json(.js)  공간정보      model_test> python make_demo_html_dem.py --space-only
+    ├ requests/<id>.json  + _bundle.js  추론 입력  model_test> python make_demo_html_dem.py  (상위 · 하위 · 랜덤)  /  make_request.py …
+    └ results/<id>_result.json + _bundle.js  추론 출력  위와 같음  /  code\inference> python infer.py …
 
   열면 building · requests · results 의 데이터를 자동으로 읽는다. [⟳ 다시 불러오기] 를 누르면 다시 읽는다.
   (브라우저는 file:// 에서 폴더 목록을 못 읽으므로 각 폴더의 .js 묶음을 읽는다. 묶음은 위 프로그램들이 파일을 쓸 때 자동 갱신,
    JSON 을 손으로 넣거나 지웠으면 code\inference> python demo_bundle.py)
 -->
 <style>
-:root{--navy:#1F2660;--ink:#1a1a1a;--mute:#6b6b6b;--line:#d9dce5;--bg:#f4f5f8;--card:#fff;--red:#D7261E}
+:root{--navy:#1F2660;--ink:#1a1a1a;--mute:#6b6b6b;--line:#d9dce5;--bg:#f4f5f8;--card:#fff;--red:#D7261E;--blue:#2F55A4}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);font-size:13px}
-header{background:var(--navy);color:#fff;padding:8px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{background:var(--navy);color:#fff;padding:8px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:48px}
 header h1{font-size:16px;margin:0;font-weight:700}
 header .sub{font-size:11.5px;opacity:.8}
 .toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 10px}
 button:hover{background:#eef1f8}
-header button{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff}
-header button:hover{background:rgba(255,255,255,.2)}
-header button.primary{background:#fff;color:var(--navy);font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
 .chip{display:inline-block;background:rgba(255,255,255,.15);border-radius:12px;padding:2px 9px;font-size:11.5px}
 .chip b{color:#ffd58a}
-main{display:grid;grid-template-columns:250px 1fr 400px;gap:10px;padding:10px;height:calc(100% - 48px);min-height:600px}
+body{display:flex;flex-direction:column}
+main{display:grid;grid-template-columns:292px 1fr 400px;gap:10px;padding:10px;flex:1;min-height:640px}
 .col{display:flex;flex-direction:column;gap:10px;min-height:0}
+#left{overflow:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:0}
-.card h3{margin:0 0 8px;font-size:12.5px;color:var(--navy)}
+.card h3{margin:0 0 8px;font-size:12.5px;color:var(--navy);display:flex;align-items:center;gap:6px}
+.card h3 .num{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;align-items:center;justify-content:center}
 .card.grow{flex:1;display:flex;flex-direction:column}
-#scenList{flex:1;overflow:auto;border:1px solid var(--line);border-radius:6px}
-.scen{padding:7px 9px;border-bottom:1px solid #eef0f5;cursor:pointer;display:flex;justify-content:space-between;gap:6px}
+.seg{display:flex;gap:3px}
+.seg button{flex:1;padding:5px 4px;font-size:12px}
+.seg button.on,.grp button.on,.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg button.on.ign{background:#5E0B08;border-color:#5E0B08}.seg button.on.burn{background:#8E1A14;border-color:#8E1A14}
+.hint{font-size:11.5px;color:var(--mute);margin:6px 0}
+#search{width:100%;font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px}
+#searchBox{position:relative}
+#searchRes{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.14);z-index:6;max-height:240px;overflow:auto;display:none}
+#searchRes div{padding:5px 8px;cursor:pointer;border-bottom:1px solid #eef0f5;font-size:12px}
+#searchRes div:hover{background:#f3f5fa}
+#selList{margin-top:6px;display:flex;flex-direction:column;gap:3px;max-height:132px;overflow:auto}
+.sel{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:3px 4px 3px 7px;font-size:12px;background:#fff}
+.sel .dot{width:10px;height:10px;border-radius:2px;flex:none}
+.sel .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.sel .tx b{font-weight:700}
+.sel button{padding:0 6px;border:none;background:none;color:var(--mute);font-size:14px;line-height:1}
+.sel button:hover{color:var(--red);background:none}
+.sel .age{display:flex;align-items:center;gap:2px;flex:none;color:var(--mute);font-size:11px}
+.sel .age input{width:40px;padding:1px 3px;font-size:11px;border:1px solid var(--line);border-radius:4px;text-align:right}
+.wrow{display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:center;margin-bottom:7px}
+.wrow .lb{font-size:12px;color:var(--mute)}
+.wrow .seg button{line-height:1.25}
+.wrow .seg small{display:block;font-size:10.5px;opacity:.75}
+#dirGrid{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,28px);gap:3px}
+#dirGrid button{padding:0;font-size:12px}
+#dirGrid button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#dirMid{display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:6px;background:#f8f9fc}
+#dirNote{font-size:11px;color:var(--mute);line-height:1.45}
+#btnRun{width:100%;padding:9px;font-size:14px;font-weight:700;background:var(--red);color:#fff;border-color:var(--red);border-radius:7px}
+#btnRun:hover{background:#b91f18}
+#btnRun:disabled{background:#c9ccd6;border-color:#c9ccd6;opacity:1}
+#btnClear{width:100%;margin-top:5px;font-size:12px;padding:4px}
+#status{font-size:11.5px;margin-top:6px;min-height:16px;color:var(--mute)}
+#status.err{color:var(--red)}
+#runList{flex:1;overflow:auto;border:1px solid var(--line);border-radius:6px;min-height:90px}
+.scen{padding:6px 4px 6px 9px;border-bottom:1px solid #eef0f5;cursor:pointer;display:flex;justify-content:space-between;gap:4px;align-items:center}
 .scen:hover{background:#f3f5fa}.scen.sel{background:#e6ebf7;box-shadow:inset 3px 0 0 var(--navy)}
 .scen .id{font-weight:700;word-break:break-all}.scen .st{font-size:11px;color:var(--mute)}
-.scen.nores .id{color:var(--mute)}
+.scen .del{border:none;background:none;color:#b3b7c2;padding:2px 6px;font-size:14px}
+.scen .del:hover{color:var(--red);background:none}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12px}
 .kv div:nth-child(odd){color:var(--mute);white-space:nowrap}
 #mapCard{flex:1;display:flex;flex-direction:column}
 #mapWrap{flex:1;position:relative;overflow:hidden;background:#fafbfd;border:1px solid var(--line);border-radius:6px;min-height:380px}
 #map,#map3d{position:absolute;inset:0;width:100%;height:100%;display:block}
 #map{cursor:grab}#map3d{cursor:grab}
+#mapWrap.pickmode #map3d,#mapWrap.pickmode #map{cursor:crosshair}
 .mapbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 .grp{display:inline-flex;gap:3px;align-items:center}
-.grp button{padding:3px 8px;font-size:12px}.grp button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grp button{padding:3px 8px;font-size:12px}
+#unitInfo .sw{margin-right:5px}
+.grp select{font:inherit;font-size:12px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
 .grp .lbl{font-size:11px;color:var(--mute);margin-right:2px}
+#uiBtns button{font-weight:700}
 #legend{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:11px;line-height:1.5;pointer-events:none}
 #hint3d{position:absolute;right:10px;top:8px;font-size:11px;color:var(--mute);background:rgba(255,255,255,.85);padding:2px 6px;border-radius:4px;pointer-events:none}
+#wind2d{position:absolute;right:12px;bottom:12px;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid #C3C7D2;display:none;pointer-events:none}
+#banner{position:absolute;left:50%;top:34px;transform:translateX(-50%);background:rgba(31,38,96,.92);color:#fff;border-radius:16px;padding:5px 14px;font-size:12px;pointer-events:none;white-space:nowrap;display:none;z-index:4}
+#busy{position:absolute;inset:0;background:rgba(255,255,255,.6);display:none;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--navy);z-index:7}
 .sw{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:4px;border:1px solid rgba(0,0,0,.2)}
 #tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:11.5px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;max-width:270px;z-index:5}
 .timebar{display:flex;align-items:center;gap:10px;margin-top:8px}
+.timebar.off{opacity:.4;pointer-events:none}
 .timebar input[type=range]{flex:1}
 #tLabel{font-weight:700;min-width:70px;color:var(--navy)}
 .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
@@ -73,34 +119,68 @@ tr.rowc{cursor:pointer}tr.rowc:hover td{background:#f3f5fa}
 #chart{width:100%;flex:1;min-height:150px;display:block}
 .muted{color:var(--mute);font-size:11.5px}
 .empty{color:var(--mute);padding:16px;text-align:center}
-.tabs{display:flex;gap:4px;margin-bottom:6px}.tabs button{padding:3px 9px;font-size:12px}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-#log{font-size:11px;color:var(--mute);max-height:120px;overflow:auto;white-space:pre-wrap}
+.tabs{display:flex;gap:4px;margin-bottom:6px}.tabs button{padding:3px 9px;font-size:12px}
 .warn{color:var(--red)}
+.linkbtn{border:none;background:none;color:var(--mute);font-size:11px;padding:0 2px;margin-left:auto;text-decoration:underline}
+.linkbtn:hover{background:none;color:var(--red)}
+@media (max-width:1200px){html,body{height:auto}main{grid-template-columns:280px 1fr;grid-template-rows:auto auto;flex:none}#right{grid-column:1/3}#right .card.grow{flex:none}#chart{flex:none;height:230px}#left{overflow:visible}#mapWrap{min-height:520px}}
+/* ---- 보기 화면(demo_html)에서만 쓰는 것: 조건 표시는 읽기 전용, 불러오기 단추, 시나리오 묶음 표시 */
+.ro button{pointer-events:none;cursor:default}
+.ro #dirGrid button:disabled{opacity:.45}
+.sel .age{padding-right:6px}
+#btnReload{width:100%;padding:9px;font-size:14px;font-weight:700;background:var(--navy);color:#fff;border-color:var(--navy);border-radius:7px}
+#btnReload:hover{background:#2c3580}
+#btnPick{width:100%;margin-top:5px;font-size:12px;padding:4px}
+#logBox{margin-top:4px;font-size:11px;color:var(--mute)}
+#logBox summary{cursor:pointer}
+#log{max-height:110px;overflow:auto;white-space:pre-wrap;margin-top:3px}
+.scen.nores .id{color:var(--mute)}
+.tag{display:inline-block;font-size:10.5px;font-weight:400;border-radius:8px;padding:0 6px;margin-left:3px;background:#eef1f8;color:var(--navy);white-space:nowrap}
+.tag.g0{background:#e3f1e8;color:#1E6B3C}.tag.g3{background:#fbe6e4;color:#B4231B}.tag.g2{background:#eceef3;color:#555}
 #drop{position:fixed;inset:0;background:rgba(31,38,96,.25);display:none;align-items:center;justify-content:center;font-size:20px;color:#fff;z-index:9}
 #drop.on{display:flex}
-@media (max-width:1200px){main{grid-template-columns:230px 1fr;grid-template-rows:auto auto;height:auto}#right{grid-column:1/3}}
+/* 이미 번진 구획이 많은 시나리오(관찰 시점 15 · 30분)에서 실행 조건 표가 길어져 아래 카드를 밀어내지 않게 */
+#reqInfo{max-height:186px;overflow:auto}
+#right .card.grow{min-height:206px;flex-shrink:0}
+#selList{max-height:98px}
+#runList{min-height:170px}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>전통시장 화재 확산 추론 데모</h1><div class="sub">building · requests · results 폴더의 데이터를 읽어 시나리오별 확산 예측을 3D 로 표시</div></div>
+  <div><h1 id="title">전통시장 화재 확산 추론 데모</h1><div class="sub">저장된 시나리오(requests · results)를 골라 60분 동안의 확산 예측을 봅니다 <span style="opacity:.65">· 화면 판 12-03 E (웹 서비스 화면 구성)</span></div></div>
   <div class="toolbar">
-    <span class="chip">건물 <b id="cB">0</b></span><span class="chip">요청 <b id="cR">0</b></span><span class="chip">결과 <b id="cS">0</b></span>
-    <button class="primary" id="btnReload" title="building · requests · results 폴더를 다시 읽음">⟳ 다시 불러오기</button>
-    <button id="btnPick" title="자동 로딩이 안 될 때: demo_html 폴더를 직접 선택">폴더 직접 선택</button>
+    <span class="chip">건물 <b id="cB">–</b></span><span class="chip">구획 <b id="cN">–</b></span><span class="chip">모델 <b id="cM">–</b></span><span class="chip">시나리오 <b id="cR">0</b></span><span class="chip" id="cSwrap" style="display:none">결과 <b id="cS">0</b></span>
   </div>
   <input type="file" id="fAll" webkitdirectory multiple hidden>
 </header>
 <div id="drop">파일을 놓으면 불러옵니다</div>
 
 <main>
-  <!-- 왼쪽: 시나리오 목록 -->
-  <div class="col">
-    <div class="card grow">
-      <h3>시나리오 (requests ↔ results)</h3>
-      <div id="scenList"><div class="empty">불러오는 중…</div></div>
+  <!-- 왼쪽: 고른 시나리오의 조건(읽기 전용) · 불러오기 · 시나리오 목록 -->
+  <div class="col" id="left">
+    <div class="card ro">
+      <h3>발화 위치</h3>
+      <div class="seg" id="clickBtns"><button class="on ign">★ 발화 구획 <span id="nIgn">0</span></button><button class="on burn">■ 이미 번진 구획 <span id="nBurn">0</span></button></div>
+      <div class="hint" id="pickHint">아래 목록에서 시나리오를 고르세요</div>
+      <div id="selList" style="pointer-events:auto"></div>
     </div>
-    <div class="card"><h3>불러오기 기록</h3><div id="log"></div></div>
+    <div class="card ro">
+      <h3>기상</h3>
+      <div class="wrow"><div class="lb">풍속</div><div class="seg" id="wsBtns"></div></div>
+      <div class="wrow"><div class="lb">풍향</div><div style="display:flex;gap:10px;align-items:center"><div id="dirGrid"></div><div id="dirNote"></div></div></div>
+      <div class="wrow" style="margin-bottom:0"><div class="lb">습도</div><div class="seg" id="rhBtns"></div></div>
+    </div>
+    <div class="card">
+      <button id="btnReload" title="building · requests · results 폴더를 다시 읽음">⟳ 다시 불러오기</button>
+      <button id="btnPick" title="자동으로 읽지 못할 때: demo_html 폴더를 직접 고름 (JSON 파일을 창에 끌어다 놓아도 됨)">폴더 직접 선택</button>
+      <div id="status"></div>
+      <details id="logBox"><summary>불러오기 기록</summary><div id="log"></div></details>
+    </div>
+    <div class="card grow">
+      <h3>시나리오 <span class="muted">requests ↔ results</span></h3>
+      <div id="runList"><div class="empty">불러오는 중…</div></div>
+    </div>
   </div>
 
   <!-- 가운데: 지도 -->
@@ -109,6 +189,7 @@ tr.rowc{cursor:pointer}tr.rowc:hover td{background:#f3f5fa}
       <div class="mapbar">
         <span class="grp" id="viewBtns"><button class="on" data-v="3d">3D</button><button data-v="2d">2D</button></span>
         <span class="grp"><span class="lbl" id="floorLbl">표시 층</span><span id="floorBtns" class="grp"></span></span>
+        <span class="grp"><span class="lbl">색</span><select id="selAttr" title="확산 색 아래에 깔리는 구획 색 — 건물 외피 · 구획 외피 · 내장재 재료를 본다"><option value="none">확산만</option><option value="envb">건물 외피</option><option value="env">구획 외피</option><option value="inner">내장재</option></select></span>
         <span class="grp" id="modeBtns" style="margin-left:auto"><button class="on" data-m="time">시간별 확산</button><button data-m="eta">도달시각</button><button data-m="prob">60분 확률</button></span>
         <button id="btnFit" title="시점 초기화">⌂</button>
       </div>
@@ -116,10 +197,12 @@ tr.rowc{cursor:pointer}tr.rowc:hover td{background:#f3f5fa}
         <canvas id="map3d"></canvas>
         <svg id="map" xmlns="http://www.w3.org/2000/svg" style="display:none"></svg>
         <div id="legend"></div>
-        <div id="hint3d">드래그 회전 · Shift/우클릭 드래그 이동 · 휠 확대 · 클릭 곡선 추가</div>
+        <div id="hint3d">드래그 회전 · Shift/우클릭 드래그 이동 · 휠 확대</div>
+        <div id="banner"></div>
+        <svg id="wind2d" viewBox="-38 -38 76 76"></svg>
         <div id="tip"></div>
       </div>
-      <div class="timebar">
+      <div class="timebar off" id="timebar">
         <button id="btnPlay">▶ 재생</button>
         <button id="tPrev" title="5분 앞으로">−5분</button>
         <input type="range" id="tRange" min="5" max="60" value="5" step="5">
@@ -129,11 +212,15 @@ tr.rowc{cursor:pointer}tr.rowc:hover td{background:#f3f5fa}
     </div>
   </div>
 
-  <!-- 오른쪽: 요청 · 요약 · 곡선 -->
+  <!-- 오른쪽: 조건 · 요약 · 곡선 -->
   <div class="col" id="right">
     <div class="card">
-      <h3>요청 내용 <span class="muted" id="reqName"></span></h3>
-      <div class="kv" id="reqInfo"><div class="muted" style="grid-column:1/3">시나리오를 선택하세요</div></div>
+      <h3><span id="reqTitle">입력 조건</span> <span class="muted" id="reqName"></span></h3>
+      <div class="kv" id="reqInfo"></div>
+    </div>
+    <div class="card">
+      <h3>구획 정보 <span class="muted" id="unitName"></span></h3>
+      <div class="kv" id="unitInfo"><div class="muted" style="grid-column:1/3;white-space:normal">지도에서 호실에 마우스를 올리면 외피 · 재질을 보여 줍니다. 지도 위 [색] 에서 건물 외피 · 구획 외피 · 내장재를 고르면 재료 색으로 칠합니다</div></div>
     </div>
     <div class="card">
       <h3>확산 요약 (60분 · 확률 ≥ 임계값)</h3>
@@ -153,10 +240,19 @@ tr.rowc{cursor:pointer}tr.rowc:hover td{background:#f3f5fa}
 
 <script>
 /* ============================================================ 상태 */
-const S = { space: null, reqs: {}, ress: {}, sel: null, view: "3d", floor: 0, step: 0, mode: "time", tab: "nodes", pick: [], v2: null, v3: { theta: -0.55, tilt: 0.95, zoom: 1, px: 0, py: 0 }, playing: null, min: 5 };
+const S = {
+  space: null, info: null, nodes: new Set(), nodesFull: false, reqs: {}, ress: {}, sel: null, selReq: null,
+  ui: "result", click: "ign",                    // 보기 화면: 늘 결과 보기 (조건 입력 없음)
+  cond: { ign: [], burn: [], age: {}, ws: 0, wd: null, rh: null },     // 왼쪽 "발화 위치 · 기상" 표시용 — 고른 시나리오의 조건(읽기 전용)
+  view: "3d", floor: 0, step: 0, mode: "time", tab: "nodes", pick: [], v2: null,
+  v3: { theta: -0.55, tilt: 0.95, zoom: 1, px: 0, py: 0 }, playing: null, min: 5
+};
 const $ = id => document.getElementById(id);
 const fmt = v => v == null ? "–" : Number(v).toLocaleString();
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+function setStatus(msg, err) { const el = $("status"); el.textContent = msg || ""; el.className = err ? "err" : ""; }
+const log = (m, warn) => { const el = $("log"); const t = new Date().toTimeString().slice(0, 8); el.innerHTML = `<div${warn ? ' class="warn"' : ""}>${t} ${esc(m)}</div>` + el.innerHTML; setStatus(m, warn); };
 /* 시나리오 목록 순서: 상위 → 중위 → 랜덤 → 하위 → 그 밖 (요청 pick.group, 없으면 이름의 _top_ · _mid_ · _rand_ · _low_), 같은 묶음 안은 이름 순 */
 const GROUP_ORDER = { "상위": 0, "top": 0, "중위": 1, "mid": 1, "랜덤": 2, "rand": 2, "하위": 3, "low": 3 };
 function scenGroup(id) {
@@ -167,7 +263,7 @@ function scenGroup(id) {
   return m ? GROUP_ORDER[m[1]] : 4;
 }
 const scenOrder = (a, b) => scenGroup(a) - scenGroup(b) || natural(a, b);
-const log = (m, warn) => { const el = $("log"); const t = new Date().toTimeString().slice(0, 8); el.innerHTML = `<div${warn ? ' class="warn"' : ""}>${t} ${m}</div>` + el.innerHTML; };
+const idOf = x => typeof x === "string" ? x : x.node;          // 요청 항목: ID 또는 {node, elapsed_min}
 
 /* ============================================================ 자동 불러오기 (하위 폴더의 .js 묶음) */
 const SOURCES = [["building", "building/space_data.js", "__DH_BUILDING"], ["requests", "requests/_bundle.js", "__DH_REQUESTS"], ["results", "results/_bundle.js", "__DH_RESULTS"]];
@@ -186,9 +282,9 @@ async function reloadAll() {
     else { let n = 0; for (const [fn, obj] of Object.entries(val)) { put(obj, fn); n++; } msg.push(`${name} ${n}`); }
   }
   const missing = msg.filter(m => m.endsWith("없음"));
-  log("불러옴: " + msg.join(" · "), missing.length === 3);
+  log("불러옴: " + msg.join(" · "), missing.length > 0);
   if (missing.length === 3) log("하위 폴더의 .js 묶음을 찾지 못함 — code\\inference> python demo_bundle.py 실행 또는 [폴더 직접 선택]", true);
-  S.sel = keepSel && S.ress[keepSel] ? keepSel : null;
+  S.sel = keepSel && S.ress[keepSel] ? keepSel : null; S.selReq = null;
   if (!S.sel) S.pick = [];
   afterLoad();
 }
@@ -207,84 +303,247 @@ async function ingestFiles(files, hint) {
 }
 $("btnReload").onclick = reloadAll;
 $("btnPick").onclick = () => $("fAll").click();
-$("fAll").onchange = e => { S.reqs = {}; S.ress = {}; ingestFiles([...e.target.files], "폴더 직접 선택"); e.target.value = ""; };
+$("fAll").onchange = e => { S.reqs = {}; S.ress = {}; S.sel = null; S.selReq = null; ingestFiles([...e.target.files], "폴더 직접 선택"); e.target.value = ""; };
 document.addEventListener("dragover", e => { e.preventDefault(); $("drop").classList.add("on"); });
 document.addEventListener("dragleave", e => { if (!e.relatedTarget) $("drop").classList.remove("on"); });
 document.addEventListener("drop", e => { e.preventDefault(); $("drop").classList.remove("on"); ingestFiles([...e.dataTransfer.files], "끌어다 놓기"); });
 
 function afterLoad() {
-  $("cB").textContent = S.space ? S.space.n_building : 0;
-  $("cR").textContent = Object.keys(S.reqs).length; $("cS").textContent = Object.keys(S.ress).length;
+  const first = Object.keys(S.ress).sort(scenOrder)[0], anyRes = first ? S.ress[first] : null;
+  // 그래프 구획 목록: 공간정보의 node_attr(= 추론 그래프 nodes.csv)가 있으면 그것, 없으면(옛 공간정보) 층 단위로 본다
+  S.nodes = new Set(Object.keys((S.space && S.space.node_attr) || {})); S.nodesFull = S.nodes.size > 0;
+  S.info = { model: anyRes ? anyRes.model : null, weather_choices: { wind_speed_ms: [0, 2, 6, 10], wind_dir_deg: [0, 45, 90, 135, 180, 225, 270, 315], rh_pct: [30, 60, 90] } };
+  const nr = Object.keys(S.ress).length, nq = new Set([...Object.keys(S.reqs), ...Object.keys(S.ress)]).size;
+  const last = Object.values(S.ress).map(r => r.generated_at || "").sort().pop();
+  $("cB").textContent = S.space ? fmt(S.space.n_building) : "–";
+  $("cN").textContent = S.nodesFull ? fmt(S.nodes.size) : (anyRes && anyRes.model ? fmt(anyRes.model.n_nodes) : "–");
+  $("cM").textContent = anyRes ? `${modelName(anyRes.model)}${last ? " · 결과 " + last.slice(0, 16) : ""}` : "–";
+  $("cR").textContent = nq; $("cSwrap").style.display = nr !== nq ? "" : "none"; $("cS").textContent = nr;
   if (S.space) buildPrisms();
-  buildFloorButtons(); renderScenList();
-  if (!S.sel) { const first = Object.keys(S.ress).sort(scenOrder)[0]; if (first) { selectScen(first); return; } }
-  else { selectScen(S.sel, true); return; }
-  renderReq(); renderSummary(); render(); drawChart();
-}
-
-/* ============================================================ 시나리오 목록 · 요청 내용 */
-function renderScenList() {
-  const ids = [...new Set([...Object.keys(S.ress), ...Object.keys(S.reqs)])].sort(scenOrder);
-  const el = $("scenList"); el.innerHTML = "";
-  if (!ids.length) { el.innerHTML = '<div class="empty">requests · results 에 데이터가 없습니다</div>'; return; }
-  ids.forEach((id, i) => {
-    const r = S.ress[id], q = S.reqs[id] || (r && r.input) || {};
-    const d = document.createElement("div"); d.className = "scen" + (r ? "" : " nores") + (id === S.sel ? " sel" : ""); d.dataset.id = id;
-    d.innerHTML = `<div><div class="id">${i + 1}. ${id}</div><div class="st">${(q.ignition_nodes || []).join(", ")}</div></div><div class="st">${r ? `${fmt(r.summary.n_spread_nodes)}구획` : "결과 없음"}</div>`;
-    d.onclick = () => { if (r) selectScen(id); else { S.sel = null; renderScenList(); renderReq(id); log(`${id}: results 에 결과가 없음 — infer.py 실행 필요`, true); } };
-    el.appendChild(d);
-  });
-}
-const dirName = d => ["북", "북동", "동", "남동", "남", "남서", "서", "북서"][Math.round(((d % 360) + 360) % 360 / 45) % 8];
-function renderReq(onlyReqId) {
-  const id = onlyReqId || S.sel; const r = id && S.ress[id]; const q = (id && S.reqs[id]) || (r && r.input);
-  $("reqName").textContent = id ? `— ${id}` : "";
-  if (!q) { $("reqInfo").innerHTML = '<div class="muted" style="grid-column:1/3">시나리오를 선택하세요</div>'; return; }
-  const sm = r ? r.summary : {}, w = q.weather || {}, wu = sm.weather_used || {};
-  const chg = (a, b, u) => (b != null && a != null && Number(b) !== Number(a)) ? ` <span class="muted">→ 적용 ${b}${u}</span>` : "";
-  const ign = (q.ignition_nodes || []).join(", "), res = (sm.ignition_resolved || []).join(", ");
-  const unitTxt = n => { const u = S.space && S.space.units[n]; return u && u.name && u.name !== "nan" ? ` (${u.name})` : ""; };
-  const rows = [
-    ["발화 구획", ign + (res && res !== ign ? ` <span class="muted">→ ${res}</span>` : "") + unitTxt((sm.ignition_resolved || q.ignition_nodes || [])[0])],
-    ["이미 연소", (q.burning_nodes || []).length ? q.burning_nodes.join(", ") : "없음"],
-    ["풍속", `${w.wind_speed_ms ?? "–"} m/s` + chg(w.wind_speed_ms, wu.wind_speed_ms, "")],
-    ["풍향", w.wind_dir_deg == null ? "무풍" : `${w.wind_dir_deg}° (${dirName(w.wind_dir_deg)}풍, 바람이 불어오는 방향)` + chg(w.wind_dir_deg, wu.wind_dir_deg, "°")],
-    ["습도", `${w.rh_pct ?? "–"} %` + chg(w.rh_pct, wu.rh_pct, " %")],
-  ];
-  if (q.description) rows.push(["설명", q.description]);
-  if (r) rows.push(["모델", `노드 ${fmt(r.model && r.model.n_nodes)} · ${r.model ? r.model.step_minutes : 5}분 × ${r.model ? r.model.horizon_steps : 12}스텝 · 임계 ${r.model ? r.model.threshold : 0.5}`], ["생성", r.generated_at || "–"]);
-  else rows.push(["결과", '<span class="warn">results 에 없음</span>']);
-  $("reqInfo").innerHTML = rows.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("") + (r && r.model && r.model.warning ? `<div style="grid-column:1/3" class="warn">⚠ ${r.model.warning}</div>` : "");
-}
-function selectScen(id, keep) {
-  const r = S.ress[id]; if (!r) return;
-  if (keep && S.sel === id) { renderScenList(); renderReq(); buildFloorButtons(); renderSummary(); render(); drawChart(); return; }   // 다시 불러오기: 시점·선택 유지
-  S.sel = id; S.pick = [];
-  renderScenList(); renderReq();
-  const o = (r.summary.ignition_resolved || [])[0]; const f = o && floorOfNode(o);
-  if (S.view === "2d" && f != null) S.floor = f;
-  $("tRange").max = maxMin(); setMinute(5, true);
-  buildFloorButtons(); renderSummary(); render(); drawChart();
+  buildWeatherUI();
+  if (S.sel && S.ress[S.sel]) { selectScen(S.sel, true); return; }
+  if (first) { selectScen(first); return; }
+  S.sel = null; syncCond(null); refresh();
 }
 
 /* ============================================================ 공간 · 노드 대응 */
 const floorId = (b, f) => f > 0 ? `${b}-F${f}` : `${b}-B${-f}`;
 function floorOfNode(id) { const m = id.match(/^B\d+-(F|B)(\d+)/); return m ? (m[1] === "F" ? +m[2] : -m[2]) : null; }
-const CORR_NAMES = new Set(["통로", "복도"]);   // 통로 폴리곤(노드 아님) — space_data 의 cor=1 또는 이름으로
+const CORR_NAMES = new Set(["통로", "복도"]);   // 통로 폴리곤(구획 아님) — space_data 의 cor=1 또는 이름으로
 function isCor(u) { return u.cor === 1 || CORR_NAMES.has(String(u.name || "").trim()); }
-function nodeOfUnit(uid, u, r) { return (r.probs && uid in r.probs) || nodeSet(r).has(uid) ? uid : floorId(u.b, u.f); }
+/* 호실 폴리곤 → 그래프 구획(노드): 호실 ID 가 노드면 호실 노드, 아니면 그 층 노드. 통로 · 그래프에 없는 곳은 null */
+function nodeOfUnit(uid, u, r) {
+  if (isCor(u)) return null;
+  if (r && ((r.probs && uid in r.probs) || nodeSet(r).has(uid))) return uid;
+  if (S.nodes.has(uid)) return uid;
+  const f = floorId(u.b, u.f);
+  if (!S.nodesFull) return f;                    // 구획 목록(node_attr)이 없는 옛 공간정보: 층 단위로 본다
+  return S.nodes.has(f) || (r && r.probs && f in r.probs) ? f : null;
+}
 function nodeSet(r) { if (!r._ns) r._ns = new Set((r.nodes || []).map(n => n.id)); return r._ns; }
 const probsOf = (r, n) => (r && r.probs && r.probs[n]) || null;
 const firstStep = (p, thr) => { if (!p) return null; const k = p.findIndex(v => v >= thr); return k < 0 ? null : k; };
-const curRes = () => S.sel && S.ress[S.sel];
+const curRes = () => (S.sel && S.ress[S.sel]) || null;
+const MODEL_NAME = { delay: "지연 전파 (D)", stgcn: "ST-GCN" };
+const modelName = m => m ? (MODEL_NAME[m.type] || m.type || "ST-GCN") + (m.type === "stgcn" && m.use_age ? " + 경과 시간" : "") : "–";
+const etaOf = (r, node) => {                       // 도달 시각(분) — delay 모델은 칸 확률과 같은 계산에서 나온 연속값
+  if (!r) return null;
+  if (!r._eta) { r._eta = {}; (r.summary.predicted_spread_nodes || []).forEach(s => { if (s.eta_min != null) r._eta[s.node] = s.eta_min; }); }
+  return r._eta[node] ?? null;
+};
 const thrOf = r => r && r.model ? r.model.threshold : 0.5;
+function nameOfNode(n) { const u = S.space && S.space.units[n]; if (u && u.name) return u.name; if (!S.space) return ""; const hit = Object.values(S.space.units).find(x => !isCor(x) && floorId(x.b, x.f) === n); return hit && hit.name ? hit.name : ""; }
+const floorTxt = f => f > 0 ? `${f}층` : `지하${-f}`;
+
+/* ============================================================ 왼쪽: 고른 시나리오의 조건 (읽기 전용) */
+function syncCond(id) {
+  const c = S.cond, r = id && S.ress[id], q = (id && S.reqs[id]) || (r && r.input) || null;
+  c.ign = []; c.burn = []; c.age = {}; c.ws = 0; c.wd = null; c.rh = null;
+  if (!q && !r) return;
+  const sm = r ? r.summary : {}, qq = q || {};
+  c.ign = (sm.ignition_resolved || (qq.ignition_nodes || []).map(idOf)).slice();
+  c.burn = (sm.burning_nodes_resolved || (qq.burning_nodes || []).map(idOf)).slice();
+  const el = Object.assign({}, sm.burning_elapsed_min || {});
+  if (!r) [...(qq.ignition_nodes || []), ...(qq.burning_nodes || [])].forEach(x => { if (typeof x !== "string" && x.elapsed_min > 0) el[x.node] = x.elapsed_min; });
+  Object.entries(el).forEach(([n, v]) => { if (v > 0) c.age[n] = Math.round(v); });
+  const w = sm.weather_used || qq.weather || {};                      // 적용한 기상(빠진 값을 채운 뒤) — 결과가 없으면 요청 값
+  c.ws = Number(w.wind_speed_ms) || 0; c.wd = w.wind_dir_deg != null ? Number(w.wind_dir_deg) : null; c.rh = w.rh_pct != null ? Number(w.rh_pct) : null;
+}
+function renderCond() {
+  if (!S.info) return;
+  const c = S.cond, el = $("selList"), on = !!(S.sel || S.selReq); el.innerHTML = "";
+  const row = (n, kind) => {
+    const d = document.createElement("div"); d.className = "sel";
+    d.innerHTML = `<span class="dot" style="background:${kind === "ign" ? C_IGN : C_BURN}"></span><span class="tx" title="지도에서 보기"><b>${esc(n)}</b> ${esc(nameOfNode(n))}</span>${c.age[n] ? `<span class="age" title="불붙은 뒤 지난 시간">${c.age[n]}분 전</span>` : ""}`;
+    d.querySelector(".tx").onclick = () => focusNode(n);
+    el.appendChild(d);
+  };
+  c.ign.forEach(n => row(n, "ign")); c.burn.forEach(n => row(n, "burn"));
+  $("nIgn").textContent = c.ign.length; $("nBurn").textContent = c.burn.length;
+  $("pickHint").textContent = on ? "고른 시나리오의 조건 (구획을 누르면 지도에서 보기)" : "아래 목록에서 시나리오를 고르세요";
+  document.querySelectorAll("#wsBtns button").forEach(b => b.classList.toggle("on", on && +b.dataset.v === c.ws));
+  document.querySelectorAll("#rhBtns button").forEach(b => b.classList.toggle("on", on && c.rh != null && +b.dataset.v === c.rh));
+  document.querySelectorAll("#dirGrid button").forEach(b => { b.classList.toggle("on", on && c.ws > 0 && c.wd != null && +b.dataset.v === c.wd); b.disabled = !on || c.ws === 0; });
+  const wind = on && c.ws > 0 && c.wd != null;
+  $("dirMid").innerHTML = wind ? windArrowSVG(c.wd, 22) : `<span class="muted">${on ? "무풍" : "–"}</span>`;
+  $("dirNote").innerHTML = wind ? `<b>${dirName(c.wd)}풍</b> (${c.wd}°)<br>불어오는 방향<br>화살표 = 부는 방향` : (on ? "무풍 — 풍향을<br>쓰지 않습니다" : "");
+}
+const dirName = d => ["북", "북동", "동", "남동", "남", "남서", "서", "북서"][Math.round(((d % 360) + 360) % 360 / 45) % 8];
+/* 바람 화살표: 위쪽(북)을 0° 로 두고, 바람이 '부는 방향'(= 풍향 + 180°)을 가리킨다 */
+function windArrowSVG(dd, size) { return `<svg width="${size}" height="${size}" viewBox="-12 -12 24 24"><g transform="rotate(${(dd + 180) % 360})"><path d="M0 9V-6" stroke="#2F55A4" stroke-width="2.4" stroke-linecap="round"/><path d="M-5 -3L0 -10L5 -3Z" fill="#2F55A4"/></g></svg>`; }
+function buildWeatherUI() {
+  const ch = S.info.weather_choices;
+  const wsLab = { 0: ["무풍", ""], 2: ["2", "약"], 6: ["6", "중"], 10: ["10", "강"] }, rhLab = { 30: "건조", 60: "보통", 90: "습함" };
+  $("wsBtns").innerHTML = ch.wind_speed_ms.map(v => { const l = wsLab[v] || [String(v), ""]; return `<button data-v="${v}" tabindex="-1">${v === 0 ? "무풍" : l[0] + " m/s"}<small>${v === 0 ? "0 m/s" : l[1] || "&nbsp;"}</small></button>`; }).join("");
+  $("rhBtns").innerHTML = ch.rh_pct.map(v => `<button data-v="${v}" tabindex="-1">${v} %<small>${rhLab[v] || "&nbsp;"}</small></button>`).join("");
+  const grid = [[315, 0, 45], [270, null, 90], [225, 180, 135]];
+  $("dirGrid").innerHTML = grid.flat().map(v => v == null ? '<div id="dirMid"></div>' : `<button data-v="${v}" tabindex="-1" title="${dirName(v)}풍 (${v}°)">${dirName(v)}</button>`).join("");
+}
+function focusNode(n) {
+  const f = floorOfNode(n), c = centroid(n); if (f == null || !c) return;
+  if (S.view === "2d") { S.floor = f; const M = S.space, w = Math.min(M.W, 70), h = w * M.H / M.W; S.v2 = { x: c[0] - w / 2, y: c[1] - h / 2, w, h }; }
+  else if (S.floor !== 0 && f > S.floor) S.floor = f;
+  buildFloorButtons(); render();
+}
+
+/* ============================================================ 시나리오 목록 */
+const wTxt = w => !w ? "" : (Number(w.wind_speed_ms) > 0 && w.wind_dir_deg != null ? `${dirName(w.wind_dir_deg)}풍 ${w.wind_speed_ms} m/s` : "무풍") + ` · 습도 ${w.rh_pct}%`;
+function renderScenList() {
+  const ids = [...new Set([...Object.keys(S.ress), ...Object.keys(S.reqs)])].sort(scenOrder);
+  const el = $("runList"); el.innerHTML = "";
+  if (!ids.length) { el.innerHTML = '<div class="empty">requests · results 에 데이터가 없습니다</div>'; return; }
+  const cur = S.sel || S.selReq;
+  ids.forEach((id, i) => {
+    const r = S.ress[id], q = S.reqs[id] || (r && r.input) || {}, sm = r ? r.summary : {}, pk = q.pick || {};
+    const ign = sm.ignition_resolved || (q.ignition_nodes || []).map(idOf), nb = (q.burning_nodes || []).length, nm = nameOfNode(ign[0] || "");
+    const tag = pk.group ? `<span class="tag g${GROUP_ORDER[pk.group] ?? 4}">${esc(pk.group)}${pk.rank != null ? " " + esc(pk.rank) : ""}</span>` : "";
+    const f1 = pk.f1 != null ? `F1 ${Number(pk.f1).toFixed(3)} · ` : "";
+    const d = document.createElement("div"); d.className = "scen" + (r ? "" : " nores") + (id === cur ? " sel" : ""); d.dataset.id = id;
+    d.innerHTML = `<div style="min-width:0;flex:1"><div class="id">${i + 1}. ${esc(id)}${tag}</div><div class="st">${esc(ign.join(", "))}${nb ? ` +번진 ${nb}` : ""}${nm ? " · " + esc(nm) : ""}</div><div class="st">${esc(wTxt(sm.weather_used || q.weather))} · ${r ? `${f1}확산 ${fmt(sm.n_spread_nodes)}구획` : '<span class="warn">결과 없음</span>'}</div></div>`;
+    d.onclick = () => selectScen(id);
+    el.appendChild(d);
+  });
+  const s = el.querySelector(".scen.sel"); if (s && s.scrollIntoView) s.scrollIntoView({ block: "nearest" });
+}
+function selectScen(id, keep) {
+  const r = S.ress[id];
+  if (!r) {                                       // 요청만 있고 결과가 없는 시나리오: 조건만 보여 준다
+    S.sel = null; S.selReq = S.reqs[id] ? id : null; S.pick = []; stopPlay(); syncCond(S.selReq); refresh();
+    if (S.selReq) setStatus(`${id}: results 에 결과가 없습니다 — infer.py 실행 필요`, true);
+    return;
+  }
+  const same = keep && S.sel === id;              // 다시 불러오기: 보던 시점 · 선택 구획 유지
+  S.sel = id; S.selReq = null; syncCond(id);
+  if (!same) {
+    S.pick = []; stopPlay();
+    const o = (r.summary.ignition_resolved || [])[0], f = o && floorOfNode(o);
+    if (S.view === "3d") S.floor = 0; else if (f != null) S.floor = f;
+    $("tRange").max = maxMin(); setMinute(5, true);
+    setStatus(`${id} — 60분 내 확산 ${fmt(r.summary.n_spread_nodes)}구획 · 타 건물 ${fmt(r.summary.n_spread_buildings)}동`);
+  }
+  refresh();
+}
+function refresh() {
+  const r = curRes();
+  $("timebar").classList.toggle("off", !r); $("modeBtns").style.visibility = r ? "visible" : "hidden";
+  buildFloorButtons(); renderCond(); renderScenList(); renderReq(); renderSummary(); render(); drawChart();
+}
+
+/* ============================================================ 오른쪽: 실행 조건 */
+function renderReq() {
+  const id = S.sel || S.selReq, r = curRes(), q = (id && S.reqs[id]) || (r && r.input) || null, c = S.cond;
+  const kv = (rows) => rows.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("");
+  const names = a => a.length ? a.map(n => `${esc(n)}${nameOfNode(n) ? ` <span class="muted">(${esc(nameOfNode(n))})</span>` : ""}${c.age[n] ? ` · ${c.age[n]}분 전` : ""}`).join("<br>") : "없음";
+  $("reqTitle").textContent = "실행 조건";
+  if (!id || !q) { $("reqName").textContent = ""; $("reqInfo").innerHTML = '<div class="muted" style="grid-column:1/3">왼쪽 목록에서 시나리오를 고르세요</div>'; return; }
+  const sm = r ? r.summary : {}, w = q.weather || {}, wu = sm.weather_used || {};
+  const chg = (a, b, u) => (b != null && a != null && Number(b) !== Number(a)) ? ` <span class="muted">→ 적용 ${b}${u}</span>` : "";
+  $("reqName").textContent = `— ${id}`;
+  const rows = [
+    ["발화 구획", names(c.ign)],
+    ["이미 연소", names(c.burn)],
+    ["풍속", Number(w.wind_speed_ms) > 0 ? `${w.wind_speed_ms} m/s` + chg(w.wind_speed_ms, wu.wind_speed_ms, "") : "무풍 (0 m/s)"],
+    ["풍향", w.wind_dir_deg == null ? (Number(wu.wind_speed_ms) > 0 && wu.wind_dir_deg != null ? `${wu.wind_dir_deg}° (${dirName(wu.wind_dir_deg)}풍) <span class="muted">입력 없음 → 기본 북풍</span>` : "–")
+      : !(Number(w.wind_speed_ms) > 0) ? "–" : `${w.wind_dir_deg}° (${dirName(w.wind_dir_deg)}풍, 바람이 불어오는 방향)` + chg(w.wind_dir_deg, wu.wind_dir_deg, "°")],
+    ["습도", w.rh_pct == null && wu.rh_pct != null ? `${wu.rh_pct} % <span class="muted">입력 없음 → 최소 구간</span>` : `${w.rh_pct ?? "–"} %` + chg(w.rh_pct, wu.rh_pct, " %")]];
+  if (q.description) rows.push(["설명", esc(q.description)]);
+  if (r) rows.push(["모델", `${modelName(r.model)} · 구획 ${fmt(r.model && r.model.n_nodes)} · ${r.model ? r.model.step_minutes : 5}분 × ${r.model ? r.model.horizon_steps : 12}스텝 · 임계 ${thrOf(r)}`],
+                   ["계산", `${esc(r.generated_at || "–")}${r.elapsed_s != null ? ` · ${r.elapsed_s}초` : ""}`]);
+  else rows.push(["결과", '<span class="warn">results 에 없음 — infer.py 실행 필요</span>']);
+  const stale = r && r.model && S.nodesFull && r.model.n_nodes !== S.nodes.size ? `<div style="grid-column:1/3" class="warn">⚠ 지금 공간정보의 그래프(구획 ${fmt(S.nodes.size)})와 다른 그래프(구획 ${fmt(r.model.n_nodes)})로 계산한 결과입니다</div>` : "";
+  $("reqInfo").innerHTML = kv(rows) + stale + (r && r.model && r.model.warning ? `<div style="grid-column:1/3" class="warn">⚠ ${esc(r.model.warning)}</div>` : "");
+}
 
 /* ============================================================ 색 */
+/* ============================================================ 외피 · 재질 보기 (2026-12-03)
+   건물 확인 화면(building_view)과 같은 분류: C 콘크리트·벽돌 · W 목재·합판 · P 판넬.
+   값은 모델이 쓰는 그래프 구획 속성(space_data 의 node_attr = 추론 그래프 nodes.csv)이 먼저, 없으면 공간정보(gpkg)의 호실 · 건물 값.
+   내장재는 그래프에 없어 공간정보 값만 쓴다. 불이 번진 구획은 확산 색, 나머지는 재료 색(옅게)하고 나머지 구획에 재료 색(옅게)을 칠한다. */
+S.attr = "none";                                  // 기본 = 확산만 (도구줄 [색] 에서 건물 외피 · 구획 외피 · 내장재 선택)
+const MAT = { C: ["콘크리트·벽돌", "#3F78C9"], W: ["목재·합판", "#2E9E5B"], P: ["판넬", "#A45BCB"] };
+const C_NA = "#C9CDD6";
+const ATTR_MODES = { envb: ["건물 외피", "건물 사이 전이에 쓰는 재료"], env: ["구획 외피", "호실 · 층 자체의 외피"], inner: ["내장재", "호실 안쪽 마감(공간정보 값)"] };
+const HRR_TXT = { L: "낮음", M: "보통", H: "높음" }, GROW_TXT = { S: "느림", M: "보통", F: "빠름", U: "매우 빠름" };
+const escA = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const matTxt = c => c && MAT[c] ? `${MAT[c][0]}(${c})` : (c ? escA(c) : "미기재");
+const matSw = c => `<span class="sw" style="background:${MAT[c] ? MAT[c][1] : C_NA}"></span>`;
+const mixW = (hex, k) => "#" + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, "0")).join("");
+let AT_SRC = null, AT_BLD = {}, AT_CNT = {};
+function atSync() { if (AT_SRC === S.space) return; AT_SRC = S.space; AT_BLD = {}; AT_CNT = {}; S._ui = null; ((S.space && S.space.buildings) || []).forEach(b => { AT_BLD[b.id] = b; }); }
+function attrOf(uid, u) {
+  atSync();
+  const NA = S.space.node_attr || {}, fid = floorId(u.b, u.f), node = NA[uid] ? uid : (NA[fid] ? fid : null), a = node ? NA[node] : {}, b = AT_BLD[u.b] || {};
+  return { node, envb: a.envb || b.env || "", env: a.env || u.env || "", inner: u.inner || "", part: a.part || u.part || "", biz: a.biz || u.biz || b.biz || "",
+           hrr: a.hrr || "", growth: a.growth || "", arcade: a.arcade || b.arcade || "", facade: a.facade != null ? a.facade : u.facade, surveyed: a.surveyed, b };
+}
+function attrColor(uid, u, hasRes) {
+  if (S.attr === "none" || !S.space || isCor(u)) return null;
+  const c = attrOf(uid, u)[S.attr], col = MAT[c] ? MAT[c][1] : C_NA;
+  return hasRes ? mixW(col, 0.5) : col;
+}
+function attrCounts(mode) {                        // 재료별 구획(그래프 노드) 수 — 층 단위 구획은 한 번만 센다
+  atSync(); if (AT_CNT[mode]) return AT_CNT[mode];
+  const seen = new Set(), cnt = {};
+  for (const [uid, u] of Object.entries(S.space.units)) { if (isCor(u)) continue; const a = attrOf(uid, u), key = a.node || uid; if (seen.has(key)) continue; seen.add(key); const c = MAT[a[mode]] ? a[mode] : ""; cnt[c] = (cnt[c] || 0) + 1; }
+  return (AT_CNT[mode] = cnt);
+}
+function attrLegendHTML(hasRes) {
+  if (S.attr === "none" || !S.space) return "";
+  const cnt = attrCounts(S.attr), [nm, note] = ATTR_MODES[S.attr], col = c => hasRes ? mixW(c ? MAT[c][1] : C_NA, 0.5) : (c ? MAT[c][1] : C_NA);
+  return `<b>${nm}</b> <span class="muted">${note} · 숫자 = 구획 수</span><br>` + ["C", "W", "P", ""].filter(c => cnt[c]).map(c => `<span class="sw" style="background:${col(c)}"></span>${c ? MAT[c][0] : "미기재"} ${cnt[c]}`).join(" ")
+    + (hasRes ? `<br><span class="muted">불이 번진 구획은 확산 색, 나머지는 재료 색(옅게)</span>` : "") + `<hr style="border:0;border-top:1px solid #d9dce5;margin:4px 0">`;
+}
+function tipAttr(uid, u) {
+  if (isCor(u)) return "통로";
+  const a = attrOf(uid, u);
+  return `건물 외피 ${matTxt(a.envb)} · 구획 외피 ${matTxt(a.env)}<br>내장재 ${matTxt(a.inner)}${a.part ? " · 격벽 " + matTxt(a.part) : ""}`;
+}
+function showUnitInfo(uid, u) {                    // 오른쪽 "구획 정보" 카드 — 마지막으로 가리킨 호실의 외피 · 재질
+  const box = $("unitInfo"); if (!box || !S.space) return; atSync(); if (S._ui === uid) return; S._ui = uid;
+  const a = attrOf(uid, u), b = a.b, fl = u.f > 0 ? u.f + "층" : "지하 " + (-u.f) + "층";
+  $("unitName").textContent = uid;
+  if (isCor(u)) { box.innerHTML = `<div>종류</div><div>통로 · 복도 (구획 아님)</div><div>건물</div><div>${escA(u.b)} · ${fl}</div><div>건물 외피</div><div>${matSw(a.envb)}${matTxt(a.envb)}</div>`; return; }
+  const rows = [
+    ["구획", `<b>${escA(a.node || uid)}</b>` + (a.node && a.node !== uid ? ` <span class="muted">층 단위 구획</span>` : (a.node || !S.space.node_attr ? "" : ` <span class="muted">그래프에 없음</span>`))],
+    ["상점", escA(u.name || "–") + ` <span class="muted">${fl}</span>`],
+    ["건물", `${escA(u.b)} · 지상 ${b.floors || "–"}층${b.floors_ug ? " · 지하 " + b.floors_ug + "층" : ""}` + (b.addr ? ` <span class="muted">${escA(b.addr)}</span>` : "")],
+    ["건물 외피", matSw(a.envb) + matTxt(a.envb)],
+    ["구획 외피", matSw(a.env) + matTxt(a.env)],
+    ["내장재", matSw(a.inner) + matTxt(a.inner)],
+    ["격벽", a.part ? matSw(a.part) + matTxt(a.part) : `<span class="muted">해당 없음(층 단위 · 미기재)</span>`],
+    ["업종", escA(a.biz || "미기재") + (a.hrr ? ` <span class="muted">열방출 ${HRR_TXT[a.hrr] || a.hrr} · 성장 ${GROW_TXT[a.growth] || a.growth || "–"}</span>` : "")],
+    ["아케이드", (a.arcade === "O" ? "연결" : a.arcade === "X" ? "비연결" : "미기재") + ` <span class="muted">전면 접도 ${a.facade === 1 ? "있음" : a.facade === 0 ? "없음" : "–"}</span>`],
+    ["자료", a.node ? "그래프 구획 속성(모델 입력)" + (a.surveyed === 0 ? " · 미조사(기본값)" : "") : (S.space.node_attr ? "공간정보(gpkg)" : "공간정보(gpkg) — 구획 속성 없음(공간정보를 다시 만들면 표시)")],
+  ];
+  box.innerHTML = rows.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("");
+}
+
 const colTime = p => p >= 0.9 ? "#B0170F" : p >= 0.7 ? "#D7261E" : p >= 0.5 ? "#F05A28" : p >= 0.3 ? "#F59A23" : p >= 0.15 ? "#F8C87A" : p >= 0.05 ? "#FCE6C0" : null;
 const colEta = k => ["#8B0000", "#B0170F", "#D7261E", "#E8431E", "#F05A28", "#F47A2A", "#F59A23", "#F7B04A", "#F9C46E", "#FBD48F", "#FCE2B0", "#FDEFD2"][Math.min(k, 11)];
 const C_IGN = "#5E0B08", C_BURN = "#8E1A14", C_NONE = "#E3E6EC";
 function cellColor(node, r) {
-  if (!r) return null;
+  if (!node) return null;
+  if (!r) return S.cond.ign.includes(node) ? C_IGN : S.cond.burn.includes(node) ? C_BURN : null;       // 조건 입력: 고른 곳만 칠함
   if ((r.summary.ignition_resolved || []).includes(node)) return C_IGN;
   if ((r.summary.burning_nodes_resolved || []).includes(node)) return C_BURN;
   const p = probsOf(r, node);
@@ -293,11 +552,14 @@ function cellColor(node, r) {
   return colTime(p ? p[p.length - 1] : 0);
 }
 function legendHTML(r) {
-  if (!r) return "시나리오를 선택하면 확산을 표시";
-  const base = `<br><span class="sw" style="background:${C_IGN}"></span>발화 <span class="sw" style="background:${C_BURN}"></span>이미 연소 <span class="sw" style="background:${C_NONE}"></span>해당 없음`;
-  if (S.mode === "eta") return `<b>도달시각</b> (확률 ≥ ${thrOf(r)} 처음 넘는 시점)<br>` + [0, 2, 5, 8, 11].map(k => `<span class="sw" style="background:${colEta(k)}"></span>${(k + 1) * 5}분`).join(" ") + base;
-  return `<b>${S.mode === "time" ? S.min + "분 시점" : maxMin() + "분"} 착화 확률</b><br>` + [0.05, 0.3, 0.5, 0.7, 0.9].map(v => `<span class="sw" style="background:${colTime(v)}"></span>≥${v}`).join(" ") + base;
+  const base = `<span class="sw" style="background:${C_IGN}"></span>발화 <span class="sw" style="background:${C_BURN}"></span>이미 연소`;
+  if (!r) return S.selReq ? `<b>결과 없음</b> — 요청의 발화 · 이미 번진 구획만 표시<br>${base}` : "시나리오를 고르면 확산을 표시";
+  const none = ` <span class="sw" style="background:${C_NONE}"></span>해당 없음`;
+  if (S.mode === "eta") return `<b>도달시각</b> (확률 ≥ ${thrOf(r)} 처음 넘는 시점)<br>` + [0, 2, 5, 8, 11].map(k => `<span class="sw" style="background:${colEta(k)}"></span>${(k + 1) * stepMin()}분`).join(" ") + "<br>" + base + none;
+  return `<b>${S.mode === "time" ? S.min + "분 시점" : maxMin() + "분"} 착화 확률</b><br>` + [0.05, 0.3, 0.5, 0.7, 0.9].map(v => `<span class="sw" style="background:${colTime(v)}"></span>≥${v}`).join(" ") + "<br>" + base + none;
 }
+/* 지도에 표시할 기상: 결과 보기 = 그 실행에 적용한 값, 조건 입력 = 지금 고른 값 */
+function shownWind() { const r = curRes(); if (r) { const w = r.summary.weather_used || (r.input || {}).weather || {}; return { ws: Number(w.wind_speed_ms) || 0, wd: w.wind_dir_deg }; } return { ws: S.cond.ws, wd: S.cond.wd }; }
 
 /* ============================================================ 층 · 보기 버튼 */
 function floorsAll() { return S.space ? [...new Set(Object.values(S.space.units).map(u => u.f))].sort((a, b) => a - b) : []; }
@@ -311,19 +573,27 @@ function buildFloorButtons() {
   } else {
     $("floorLbl").textContent = "층";
     if (!fs.includes(S.floor)) S.floor = 1;
-    fs.forEach(f => { const b = document.createElement("button"); b.textContent = f > 0 ? `${f}층` : `지하${-f}`; b.className = f === S.floor ? "on" : ""; b.onclick = () => { S.floor = f; buildFloorButtons(); render(); }; el.appendChild(b); });
+    fs.forEach(f => { const b = document.createElement("button"); b.textContent = floorTxt(f); b.className = f === S.floor ? "on" : ""; b.onclick = () => { S.floor = f; buildFloorButtons(); render(); }; el.appendChild(b); });
   }
 }
 document.querySelectorAll("#viewBtns button").forEach(b => b.onclick = () => {
   S.view = b.dataset.v; document.querySelectorAll("#viewBtns button").forEach(x => x.classList.toggle("on", x === b));
   $("map3d").style.display = S.view === "3d" ? "" : "none"; $("map").style.display = S.view === "2d" ? "" : "none"; $("hint3d").style.display = S.view === "3d" ? "" : "none";
-  const r = curRes(); const o = r && (r.summary.ignition_resolved || [])[0];
+  const r = curRes(); const o = r ? (r.summary.ignition_resolved || [])[0] : S.cond.ign[0];
   S.floor = S.view === "3d" ? 0 : (o ? floorOfNode(o) : 1);
   buildFloorButtons(); render();
 });
 document.querySelectorAll("#modeBtns button").forEach(b => b.onclick = () => { S.mode = b.dataset.m; document.querySelectorAll("#modeBtns button").forEach(x => x.classList.toggle("on", x === b)); render(); });
+$("selAttr").onchange = e => { S.attr = e.target.value; render(); };
 $("btnFit").onclick = () => { Object.assign(S.v3, { theta: -0.55, tilt: 0.95, zoom: 1, px: 0, py: 0 }); S.v2 = null; render(); };
-function render() { $("legend").innerHTML = legendHTML(curRes()); if (S.view === "3d") draw3d(); else draw2d(); }
+function render() {
+  const r = curRes(); $("legend").innerHTML = S.space ? attrLegendHTML(!!r) + legendHTML(r) : "불러오는 중…";
+  const bn = $("banner");
+  if (S.space && !r) { bn.style.display = "block"; bn.textContent = S.selReq ? "이 시나리오는 결과(results)가 없습니다 — 조건만 표시" : (Object.keys(S.ress).length ? "왼쪽 목록에서 시나리오를 고르세요" : "results 에 결과가 없습니다 — model_test> python make_demo_html_dem.py"); }
+  else bn.style.display = "none";
+  $("hint3d").textContent = "드래그 회전 · Shift/우클릭 드래그 이동 · 휠 확대" + (r ? " · 클릭 곡선 추가" : "");
+  if (S.view === "3d") { $("wind2d").style.display = "none"; draw3d(); } else { draw2d(); drawWind2d(); }
+}
 
 /* ============================================================ 3D (캔버스, 외부 라이브러리 없음) */
 let PR = [];   // 호실 기둥: {uid, u, poly:[[x,y]], z0, z1, cx, cy}
@@ -343,7 +613,7 @@ function draw3d() {
   const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-  const M = S.space; if (!M) { ctx.fillStyle = "#6b6b6b"; ctx.font = "14px sans-serif"; ctx.fillText("building/space_data.js 를 찾지 못했습니다", 20, 30); return; }
+  const M = S.space; if (!M) { ctx.fillStyle = "#6b6b6b"; ctx.font = "14px sans-serif"; ctx.fillText("building/space_data.js 를 찾지 못했습니다 — [다시 불러오기] 또는 [폴더 직접 선택]", 20, 30); return; }
   const P = P3(), r = curRes(), v = S.v3;
   // 바닥 (건물 외곽)
   ctx.lineWidth = 0.6; ctx.strokeStyle = "#C3C7D2"; ctx.fillStyle = "#EDEFF3";
@@ -353,10 +623,10 @@ function draw3d() {
   const items = PR.filter(p => p.u.f <= maxF).map(pr => { const q = proj(pr.cx, pr.cy, 0, P); return { pr, d: q[2] * Math.cos(v.tilt) - pr.z0 * Math.sin(v.tilt) * 0.3 }; });
   items.sort((a, b) => b.d - a.d || a.pr.z0 - b.pr.z0);
   topFaces = []; const labels = [];
-  const ign = new Set(r ? r.summary.ignition_resolved || [] : []), sel = new Set(S.pick);
+  const ign = new Set(r ? r.summary.ignition_resolved || [] : S.cond.ign), burn = new Set(r ? [] : S.cond.burn), sel = new Set(r ? S.pick : []);
   for (const { pr } of items) {
-    const node = r ? nodeOfUnit(pr.uid, pr.u, r) : null;
-    const col = r ? cellColor(node, r) : null; const base = col || (r ? C_NONE : (pr.u.f > 0 ? "#DCE1EA" : "#C9CED9"));
+    const node = nodeOfUnit(pr.uid, pr.u, r);
+    const col = cellColor(node, r); const base = col || attrColor(pr.uid, pr.u, !!r) || (r ? C_NONE : (pr.u.f > 0 ? "#DCE1EA" : "#C9CED9"));
     const top = pr.poly.map(([x, y]) => proj(x, y, pr.z1, P)), bot = pr.poly.map(([x, y]) => proj(x, y, pr.z0, P));
     if (isCor(pr.u)) {   // 통로 폴리곤: 투명 — 바닥 윤곽(점선)과 옅은 면만
       ctx.save(); ctx.globalAlpha = 0.10; ctx.fillStyle = "#9AA0AE"; ctx.beginPath(); bot.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.fill();
@@ -367,8 +637,8 @@ function draw3d() {
     sides.sort((a, b) => b.d - a.d);
     for (const sd of sides) { const lit = 0.7 + 0.22 * Math.abs(Math.sin(Math.atan2(sd.dy, sd.dx) + v.theta)); ctx.fillStyle = shade(base, lit); ctx.beginPath(); ctx.moveTo(bot[sd.i][0], bot[sd.i][1]); ctx.lineTo(bot[sd.j][0], bot[sd.j][1]); ctx.lineTo(top[sd.j][0], top[sd.j][1]); ctx.lineTo(top[sd.i][0], top[sd.i][1]); ctx.closePath(); ctx.fill(); ctx.strokeStyle = shade(base, 0.62); ctx.lineWidth = 0.35; ctx.stroke(); }
     ctx.fillStyle = base; ctx.beginPath(); top.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.fill();
-    const isIgn = node && ign.has(node), isSel = node && sel.has(node);
-    ctx.strokeStyle = isSel ? "#2F55A4" : (isIgn ? "#fff" : shade(base, 0.7)); ctx.lineWidth = isSel ? 2 : (isIgn ? 1.4 : 0.45); ctx.stroke();
+    const isIgn = node && ign.has(node), isBurn = node && burn.has(node), isSel = node && sel.has(node);
+    ctx.strokeStyle = isSel ? "#2F55A4" : (isIgn || isBurn ? "#fff" : shade(base, 0.7)); ctx.lineWidth = isSel ? 2 : (isIgn || isBurn ? 1.4 : 0.45); ctx.stroke();
     topFaces.push({ pr, node, pts: top.map(q => [q[0], q[1]]) });
     if (isIgn && !labels.some(l => l.node === node)) labels.push({ node, x: top.reduce((a, q) => a + q[0], 0) / top.length, y: Math.min(...top.map(q => q[1])) - 8 });
   }
@@ -385,38 +655,57 @@ function draw3d() {
   for (const l of labels) { const t = "★ 발화 " + l.node; ctx.strokeText(t, l.x, l.y); ctx.fillText(t, l.x, l.y); }
   ctx.textAlign = "left"; ctx.font = "11px sans-serif"; ctx.fillStyle = "#8a8a8a";
   ctx.fillText(`회전 ${Math.round(v.theta * 180 / Math.PI)}° · 기울기 ${Math.round(v.tilt * 180 / Math.PI)}°${S.floor ? ` · ${S.floor}층까지` : " · 전체 층"} · 아케이드 지붕 ${ah} m (파란 점선)`, 10, 18);
-  drawCompass(ctx, w - 50, h - 50, v.theta, v.tilt);
+  drawCompass(ctx, w - 54, h - 54, v.theta, v.tilt, shownWind());
 }
-// 나침반 (3D) — 지도 좌표(x 동 · y 북)를 현재 회전(theta)·기울기(tilt)로 투영한 방위. 빨간 바늘 = 북(N)
-function drawCompass(ctx, x, y, theta, tilt){
+// 나침반 (3D) — 지도 좌표(x 동 · y 북)를 현재 회전(theta)·기울기(tilt)로 투영한 방위. 빨간 바늘 = 북(N), 파란 화살표 = 바람이 부는 방향
+function drawCompass(ctx, x, y, theta, tilt, wind) {
   const c = Math.cos(theta), s = Math.sin(theta), ct = Math.cos(tilt), R = 24;
-  const dir = (e, n) => [(e*c - n*s)*R, -(e*s + n*c)*ct*R];
+  const dir = (e, n) => [(e * c - n * s) * R, -(e * s + n * c) * ct * R];
   ctx.save();
-  ctx.beginPath(); ctx.arc(x, y, R + 15, 0, 2*Math.PI); ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fill(); ctx.strokeStyle = '#C3C7D2'; ctx.lineWidth = 1; ctx.stroke();
-  ctx.beginPath(); for (let i = 0; i <= 48; i++) { const a = i/48*2*Math.PI, d = dir(Math.cos(a), Math.sin(a)); i ? ctx.lineTo(x+d[0], y+d[1]) : ctx.moveTo(x+d[0], y+d[1]); }
+  ctx.beginPath(); ctx.arc(x, y, R + 15, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fill(); ctx.strokeStyle = '#C3C7D2'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * 2 * Math.PI, d = dir(Math.cos(a), Math.sin(a)); i ? ctx.lineTo(x + d[0], y + d[1]) : ctx.moveTo(x + d[0], y + d[1]); }
   ctx.strokeStyle = '#A3A9B6'; ctx.lineWidth = 1; ctx.stroke();
-  const n = dir(0, 1), e = dir(1, 0), w = [e[0]*0.2, e[1]*0.2];
-  if (Math.hypot(w[0], w[1]) < 2.5) { const L = Math.hypot(n[0], n[1]) || 1; w[0] = -n[1]/L*4; w[1] = n[0]/L*4; }
-  ctx.beginPath(); ctx.moveTo(x+n[0], y+n[1]); ctx.lineTo(x+w[0], y+w[1]); ctx.lineTo(x-w[0], y-w[1]); ctx.closePath(); ctx.fillStyle = '#D0342C'; ctx.fill();
-  ctx.beginPath(); ctx.moveTo(x-n[0], y-n[1]); ctx.lineTo(x+w[0], y+w[1]); ctx.lineTo(x-w[0], y-w[1]); ctx.closePath(); ctx.fillStyle = '#8A90A0'; ctx.fill();
-  ctx.beginPath(); ctx.arc(x, y, 2, 0, 2*Math.PI); ctx.fillStyle = '#fff'; ctx.fill();
+  const n = dir(0, 1), e = dir(1, 0), w = [e[0] * 0.2, e[1] * 0.2];
+  if (Math.hypot(w[0], w[1]) < 2.5) { const L = Math.hypot(n[0], n[1]) || 1; w[0] = -n[1] / L * 4; w[1] = n[0] / L * 4; }
+  ctx.beginPath(); ctx.moveTo(x + n[0], y + n[1]); ctx.lineTo(x + w[0], y + w[1]); ctx.lineTo(x - w[0], y - w[1]); ctx.closePath(); ctx.fillStyle = '#D0342C'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x - n[0], y - n[1]); ctx.lineTo(x + w[0], y + w[1]); ctx.lineTo(x - w[0], y - w[1]); ctx.closePath(); ctx.fillStyle = '#8A90A0'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 2, 0, 2 * Math.PI); ctx.fillStyle = '#fff'; ctx.fill();
   ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (const [t, ee, nn, col] of [['N',0,1,'#D0342C'], ['E',1,0,'#4A4F5C'], ['S',0,-1,'#4A4F5C'], ['W',-1,0,'#4A4F5C']]) { const d = dir(ee*1.38, nn*1.38); ctx.fillStyle = col; ctx.fillText(t, x+d[0], y+d[1]); }
+  for (const [t, ee, nn, col] of [['N', 0, 1, '#D0342C'], ['E', 1, 0, '#4A4F5C'], ['S', 0, -1, '#4A4F5C'], ['W', -1, 0, '#4A4F5C']]) { const d = dir(ee * 1.38, nn * 1.38); ctx.fillStyle = col; ctx.fillText(t, x + d[0], y + d[1]); }
+  // 바람: 풍향(불어오는 쪽) dd → 부는 쪽 벡터 (동, 북) = (−sin dd, −cos dd). 나침반 왼쪽에 따로 그린다
+  const wx = x - 2 * R - 34, wy = y;
+  ctx.beginPath(); ctx.arc(wx, wy, R + 4, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fill(); ctx.strokeStyle = '#C3C7D2'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.font = '700 10.5px sans-serif'; ctx.fillStyle = '#2F55A4';
+  if (wind && wind.ws > 0 && wind.wd != null) {
+    const a = wind.wd * Math.PI / 180, d = dir(-Math.sin(a), -Math.cos(a)), L = Math.hypot(d[0], d[1]) || 1, ux = d[0] / L, uy = d[1] / L, len = Math.max(9, L * 0.72);
+    const x1 = wx - ux * len, y1 = wy - uy * len - 3, x2 = wx + ux * len, y2 = wy + uy * len - 3;
+    ctx.strokeStyle = '#2F55A4'; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2 + ux * 5, y2 + uy * 5); ctx.lineTo(x2 - ux * 4 - uy * 5, y2 - uy * 4 + ux * 5); ctx.lineTo(x2 - ux * 4 + uy * 5, y2 - uy * 4 - ux * 5); ctx.closePath(); ctx.fillStyle = '#2F55A4'; ctx.fill();
+    ctx.fillText(`${dirName(wind.wd)}풍 ${wind.ws}`, wx, wy + R - 5);
+  } else ctx.fillText('무풍', wx, wy);
   ctx.restore();
+}
+function drawWind2d() {
+  const el = $("wind2d"), w = shownWind(); el.style.display = "block";
+  el.innerHTML = w.ws > 0 && w.wd != null
+    ? `<g transform="rotate(${(w.wd + 180) % 360} 0 -5)"><path d="M0 11V-17" stroke="#2F55A4" stroke-width="3" stroke-linecap="round"/><path d="M-7 -14L0 -25L7 -14Z" fill="#2F55A4"/></g><text x="0" y="31" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2F55A4">${dirName(w.wd)}풍 ${w.ws}</text><text x="0" y="-28" font-size="8.5" text-anchor="middle" fill="#D0342C" font-weight="700">N</text>`
+    : `<text x="0" y="4" font-size="11" font-weight="700" text-anchor="middle" fill="#2F55A4">무풍</text>`;
 }
 function hit3d(x, y) {
   for (let i = topFaces.length - 1; i >= 0; i--) { const f = topFaces[i], pts = f.pts; let inside = false; for (let a = 0, b = pts.length - 1; a < pts.length; b = a++) { const [xi, yi] = pts[a], [xj, yj] = pts[b]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside; } if (inside) return f; }
   return null;
 }
+function clickNode(node) { if (curRes() && node) togglePick(node); }      // 보기 화면: 클릭 = 확률 곡선에 추가 · 빼기
 let d3 = null;
 cv.addEventListener("pointerdown", e => { d3 = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, pan: e.shiftKey || e.button === 2 || e.button === 1 }; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener("pointermove", e => {
-  if (d3) { const dx = e.clientX - d3.x, dy = e.clientY - d3.y; d3.x = e.clientX; d3.y = e.clientY; if (d3.pan) { S.v3.px += dx; S.v3.py += dy; } else { S.v3.theta += dx * 0.008; S.v3.tilt = Math.max(0.15, Math.min(1.5, S.v3.tilt - dy * 0.006)); } hideTip(); draw3d(); return; }
+  if (!S.space) return;
+  if (d3) { const dx = e.clientX - d3.x, dy = e.clientY - d3.y; if (Math.abs(e.clientX - d3.x0) + Math.abs(e.clientY - d3.y0) <= 4) return; d3.x = e.clientX; d3.y = e.clientY; if (d3.pan) { S.v3.px += dx; S.v3.py += dy; } else { S.v3.theta += dx * 0.008; S.v3.tilt = Math.max(0.15, Math.min(1.5, S.v3.tilt - dy * 0.006)); } hideTip(); draw3d(); return; }
   const rc = cv.getBoundingClientRect(); const f = hit3d(e.clientX - rc.left, e.clientY - rc.top); if (f) showTip(e, f.pr.uid, f.pr.u, f.node); else hideTip();
 });
-cv.addEventListener("pointerup", e => { const moved = d3 && Math.abs(e.clientX - d3.x0) + Math.abs(e.clientY - d3.y0) > 4; d3 = null; if (moved) return; const rc = cv.getBoundingClientRect(); const f = hit3d(e.clientX - rc.left, e.clientY - rc.top); if (f && f.node && curRes()) togglePick(f.node); });
-cv.addEventListener("pointerleave", () => { d3 = null; hideTip(); });
-cv.addEventListener("wheel", e => { e.preventDefault(); const v = S.v3, z2 = Math.max(0.4, Math.min(10, v.zoom * (e.deltaY < 0 ? 1.12 : 0.9))), ratio = z2 / v.zoom; const rc = cv.getBoundingClientRect(); const mx = e.clientX - rc.left - rc.width / 2, my = e.clientY - rc.top - rc.height / 2; v.px = mx - (mx - v.px) * ratio; v.py = my - (my - v.py) * ratio; v.zoom = z2; draw3d(); }, { passive: false });
+cv.addEventListener("pointerup", e => { const moved = d3 && Math.abs(e.clientX - d3.x0) + Math.abs(e.clientY - d3.y0) > 4; const was = d3; d3 = null; if (moved || !was || was.pan) return; const rc = cv.getBoundingClientRect(); const f = hit3d(e.clientX - rc.left, e.clientY - rc.top); if (f) clickNode(f.node); });
+cv.addEventListener("pointerleave", () => { hideTip(); });
+cv.addEventListener("wheel", e => { if (!S.space) return; e.preventDefault(); const v = S.v3, z2 = Math.max(0.4, Math.min(10, v.zoom * (e.deltaY < 0 ? 1.12 : 0.9))), ratio = z2 / v.zoom; const rc = cv.getBoundingClientRect(); const mx = e.clientX - rc.left - rc.width / 2, my = e.clientY - rc.top - rc.height / 2; v.px = mx - (mx - v.px) * ratio; v.py = my - (my - v.py) * ratio; v.zoom = z2; draw3d(); }, { passive: false });
 cv.addEventListener("contextmenu", e => e.preventDefault());
 
 /* ============================================================ 2D (SVG) */
@@ -427,35 +716,35 @@ function draw2d() {
   const M = S.space; svg.innerHTML = ""; if (!M) return;
   if (!S.v2) S.v2 = { x: 0, y: 0, w: M.W, h: M.H };
   svg.setAttribute("viewBox", `${S.v2.x} ${S.v2.y} ${S.v2.w} ${S.v2.h}`); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-  const r = curRes(), sel = new Set(S.pick), ign = new Set(r ? r.summary.ignition_resolved || [] : []);
+  const r = curRes(), sel = new Set(r ? S.pick : []), ign = new Set(r ? r.summary.ignition_resolved || [] : S.cond.ign);
   const has = b => S.floor > 0 ? S.floor <= (b.floors || 1) : -S.floor <= (b.floors_ug || 0);
   M.buildings.forEach(b => svg.appendChild(el("path", { d: ringPath(b.poly), fill: has(b) ? "#E6E8EE" : "#F5F6F8", stroke: "#B9BDC9", "stroke-width": 0.25 })));
   if (S.floor >= 1 && S.floor <= (M.arcade_floors || 2)) (M.arcade || []).forEach(ring => svg.appendChild(el("path", { d: ringPath([ring]), fill: "#2F55A4", "fill-opacity": 0.07, stroke: "#2F55A4", "stroke-width": 0.2, "stroke-dasharray": "1 0.6" })));
   for (const [uid, u] of Object.entries(M.units)) {
     if (u.f !== S.floor) continue;
-    const node = r ? nodeOfUnit(uid, u, r) : null; const col = r ? cellColor(node, r) : null;
-    const p = el("path", { d: ringPath(u.poly), fill: col || (r ? C_NONE : "#FBFBFC"), stroke: sel.has(node) ? "#2F55A4" : "#9AA0AE", "stroke-width": sel.has(node) ? 0.6 : 0.18 });
+    const node = nodeOfUnit(uid, u, r); const col = cellColor(node, r);
+    const p = el("path", { d: ringPath(u.poly), fill: col || attrColor(uid, u, !!r) || (r ? C_NONE : "#FBFBFC"), stroke: sel.has(node) ? "#2F55A4" : "#9AA0AE", "stroke-width": sel.has(node) ? 0.6 : 0.18 });
     p.addEventListener("mousemove", e => showTip(e, uid, u, node)); p.addEventListener("mouseleave", hideTip);
-    p.addEventListener("click", () => { if (d2 && d2.moved) return; if (r && node) togglePick(node); });
+    p.addEventListener("click", () => { if (d2 && d2.moved) return; clickNode(node); });
     if (isCor(u)) { p.setAttribute("fill", "#9AA0AE"); p.setAttribute("fill-opacity", 0.06); p.setAttribute("stroke", "#7A8090"); p.setAttribute("stroke-width", 0.25); p.setAttribute("stroke-dasharray", "0.8 0.5"); }   // 통로: 투명
     svg.appendChild(p);
   }
-  if (r) ign.forEach(n => { const c = centroid(n); if (!c) return; const t = el("text", { x: c[0], y: c[1] + 1.2, "font-size": 3.6, "text-anchor": "middle", fill: floorOfNode(n) === S.floor ? "#fff" : "#5E0B08", "font-weight": 700 }); t.textContent = "★"; svg.appendChild(t); });
+  ign.forEach(n => { const c = centroid(n); if (!c) return; const t = el("text", { x: c[0], y: c[1] + 1.2, "font-size": 3.6, "text-anchor": "middle", fill: floorOfNode(n) === S.floor ? "#fff" : "#5E0B08", "font-weight": 700, "pointer-events": "none" }); t.textContent = "★"; svg.appendChild(t); });
 }
-function centroid(n) { const M = S.space; let polys = M.units[n] ? M.units[n].poly : Object.values(M.units).filter(u => floorId(u.b, u.f) === n).flatMap(u => u.poly); let sx = 0, sy = 0, k = 0; polys.forEach(r => r.forEach(([x, y]) => { sx += x; sy += y; k++; })); return k ? [sx / k, sy / k] : null; }
+function centroid(n) { const M = S.space; let polys = M.units[n] ? M.units[n].poly : Object.values(M.units).filter(u => !isCor(u) && floorId(u.b, u.f) === n).flatMap(u => u.poly); let sx = 0, sy = 0, k = 0; polys.forEach(r => r.forEach(([x, y]) => { sx += x; sy += y; k++; })); return k ? [sx / k, sy / k] : null; }
 let d2 = null;
 svg.addEventListener("wheel", e => { if (!S.v2) return; e.preventDefault(); const v = S.v2, k = e.deltaY > 0 ? 1.15 : 1 / 1.15; const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()); v.x = p.x - (p.x - v.x) * k; v.y = p.y - (p.y - v.y) * k; v.w *= k; v.h *= k; svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`); }, { passive: false });
-svg.addEventListener("mousedown", e => { d2 = { x: e.clientX, y: e.clientY, vx: S.v2.x, vy: S.v2.y, moved: false }; });
-window.addEventListener("mousemove", e => { if (!d2) return; const rc = svg.getBoundingClientRect(), sc = Math.max(S.v2.w / rc.width, S.v2.h / rc.height); const dx = (e.clientX - d2.x) * sc, dy = (e.clientY - d2.y) * sc; if (Math.abs(dx) + Math.abs(dy) > 0.3) d2.moved = true; S.v2.x = d2.vx - dx; S.v2.y = d2.vy - dy; svg.setAttribute("viewBox", `${S.v2.x} ${S.v2.y} ${S.v2.w} ${S.v2.h}`); });
+svg.addEventListener("mousedown", e => { if (!S.v2) return; d2 = { x: e.clientX, y: e.clientY, vx: S.v2.x, vy: S.v2.y, moved: false }; });
+window.addEventListener("mousemove", e => { if (!d2) return; const rc = svg.getBoundingClientRect(), sc = Math.max(S.v2.w / rc.width, S.v2.h / rc.height); const dx = (e.clientX - d2.x) * sc, dy = (e.clientY - d2.y) * sc; if (Math.abs(e.clientX - d2.x) + Math.abs(e.clientY - d2.y) > 4) d2.moved = true; if (!d2.moved) return; S.v2.x = d2.vx - dx; S.v2.y = d2.vy - dy; svg.setAttribute("viewBox", `${S.v2.x} ${S.v2.y} ${S.v2.w} ${S.v2.h}`); });
 window.addEventListener("mouseup", () => setTimeout(() => { d2 = null; }, 0));
 
 /* ============================================================ 툴팁 · 선택 */
 function showTip(e, uid, u, node) {
   const r = curRes(), thr = thrOf(r), p = r && probsOf(r, node);
-  let html = `<b>${uid}</b>${u.name && u.name !== "nan" ? " · " + u.name : ""}<br><span class="muted">${u.f > 0 ? u.f + "층" : "지하" + (-u.f)} · ${u.biz || "업종 미상"} · 외피 ${u.env || "–"}${u.part ? " · 격벽 " + u.part : ""}</span>`;
-  if (r) { const k = firstStep(p, thr); html += `<br>노드 ${node}${node !== uid ? " (층 노드)" : ""}<br>${S.min}분 확률 <b>${p ? p[S.step].toFixed(2) : "0.00"}</b> · 60분 <b>${p ? p[p.length - 1].toFixed(2) : "0.00"}</b><br>` + (k != null ? `도달 ${(k + 1) * 5}분 내` : "60분 내 미착화"); }
+  let html = `<b>${esc(uid)}</b>${u.name ? " · " + esc(u.name) : ""}<br><span class="muted">${floorTxt(u.f)} · ${esc(u.biz || (isCor(u) ? "통로" : "업종 미상"))}</span><br><span class="muted">${tipAttr(uid, u)}</span>`; showUnitInfo(uid, u);
+  if (r && node) { const k = firstStep(p, thr); html += `<br>구획 ${esc(node)}${node !== uid ? " (층 단위)" : ""}<br>${S.min}분 확률 <b>${p ? p[S.step].toFixed(2) : "0.00"}</b> · 60분 <b>${p ? p[p.length - 1].toFixed(2) : "0.00"}</b><br>` + (k != null ? `도달 ${(k + 1) * stepMin()}분 내` + (etaOf(r, node) != null ? ` <span class="muted">(예상 ${etaOf(r, node).toFixed(1)}분)</span>` : "") : "60분 내 미착화"); }
   const t = $("tip"), w = $("mapWrap").getBoundingClientRect(); t.innerHTML = html; t.style.display = "block";
-  t.style.left = Math.min(e.clientX - w.left + 14, w.width - 280) + "px"; t.style.top = Math.min(e.clientY - w.top + 14, w.height - 90) + "px";
+  t.style.left = Math.min(e.clientX - w.left + 14, w.width - 280) + "px"; t.style.top = Math.min(e.clientY - w.top + 14, w.height - 130) + "px";
 }
 function hideTip() { $("tip").style.display = "none"; }
 function togglePick(node) { const i = S.pick.indexOf(node); if (i >= 0) S.pick.splice(i, 1); else S.pick.push(node); render(); drawChart(); }
@@ -474,24 +763,27 @@ function setMinute(m, quiet) {
 $("tPrev").onclick = () => { setMinute(S.min - 5); };
 $("tNext").onclick = () => { setMinute(S.min + 5); };
 $("tRange").oninput = e => { setMinute(+e.target.value, true); if (S.mode !== "time") { S.mode = "time"; document.querySelectorAll("#modeBtns button").forEach(x => x.classList.toggle("on", x.dataset.m === "time")); } render(); drawChart(); };
+function stopPlay() { if (S.playing) { clearInterval(S.playing); S.playing = null; } $("btnPlay").textContent = "▶ 재생"; }
 $("btnPlay").onclick = () => {
-  if (S.playing) { clearInterval(S.playing); S.playing = null; $("btnPlay").textContent = "▶ 재생"; return; }
-  const max = maxMin(); if (S.min >= max) { S.min = 0; }
+  if (S.playing) { stopPlay(); return; }
+  if (!curRes()) return;
+  const max = maxMin(); if (S.min >= max) { setMinute(5); }
   $("btnPlay").textContent = "⏸ 정지";
-  S.playing = setInterval(() => { if (S.min >= max) { clearInterval(S.playing); S.playing = null; $("btnPlay").textContent = "▶ 재생"; return; } $("tRange").value = S.min + 5; $("tRange").dispatchEvent(new Event("input")); }, 800);
+  S.playing = setInterval(() => { if (S.min >= max || !curRes()) { stopPlay(); return; } $("tRange").value = S.min + 5; $("tRange").dispatchEvent(new Event("input")); }, 800);
 };
 
 /* ============================================================ 요약 */
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { S.tab = b.dataset.t; document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b)); renderSummary(); });
 function renderSummary() {
   const r = curRes(), W = $("tblWrap");
-  if (!r) { ["sN", "sU", "sF", "sB"].forEach(k => $(k).textContent = "–"); W.innerHTML = '<div class="empty">—</div>'; return; }
+  if (!r) { ["sN", "sU", "sF", "sB"].forEach(k => $(k).textContent = "–"); W.innerHTML = '<div class="empty">시나리오를 고르면 확산 구획이 여기에 나옵니다</div>'; return; }
   const sm = r.summary; $("sN").textContent = fmt(sm.n_spread_nodes); $("sU").textContent = fmt(sm.n_spread_units); $("sF").textContent = fmt(sm.n_spread_floors); $("sB").textContent = fmt(sm.n_spread_buildings);
-  const nm = n => { const u = S.space && S.space.units[n]; return u && u.name && u.name !== "nan" ? u.name : ""; };
+  const nm = n => esc(nameOfNode(n));
+  const byTime = a => a.slice().sort((x, y) => x.within_min - y.within_min || (x.eta_min ?? 1e9) - (y.eta_min ?? 1e9));
   let head = "", rows = "";
-  if (S.tab === "nodes") { head = "<tr><th>#</th><th>구획</th><th>상점</th><th>도달</th><th>예상(분)</th><th>최대확률</th></tr>"; rows = (sm.predicted_spread_nodes || []).map((s, i) => `<tr class="rowc" data-n="${s.node}"><td>${i + 1}</td><td>${s.node}</td><td class="wrap">${nm(s.node)}</td><td>${s.within_min}분 내</td><td>${s.eta_min}</td><td>${s.max_prob}</td></tr>`).join(""); }
-  else if (S.tab === "floors") { head = "<tr><th>층</th><th>건물</th><th>도달</th><th>예상(분)</th><th>첫 구획</th><th>호실</th></tr>"; rows = (sm.floor_summary || []).map(s => `<tr class="rowc" data-n="${s.first_node}"><td>${s.floor_id}</td><td>${s.building}</td><td>${s.within_min}분 내</td><td>${s.eta_min}</td><td>${s.first_node}</td><td>${s.n_units}</td></tr>`).join(""); }
-  else { head = "<tr><th>건물</th><th>도달</th><th>예상(분)</th><th>첫 구획</th></tr>"; rows = (sm.building_summary || []).map(s => `<tr class="rowc" data-n="${s.first_node}"><td>${s.building}</td><td>${s.within_min}분 내</td><td>${s.eta_min}</td><td>${s.first_node}</td></tr>`).join(""); }
+  if (S.tab === "nodes") { head = "<tr><th>#</th><th>구획</th><th>상점</th><th>도달</th><th>예상(분)</th><th>최대확률</th></tr>"; rows = byTime(sm.predicted_spread_nodes || []).map((s, i) => `<tr class="rowc" data-n="${esc(s.node)}"><td>${i + 1}</td><td>${esc(s.node)}</td><td class="wrap">${nm(s.node)}</td><td>${s.within_min}분 내</td><td>${s.eta_min ?? "–"}</td><td>${s.max_prob}</td></tr>`).join(""); }
+  else if (S.tab === "floors") { head = "<tr><th>층</th><th>건물</th><th>도달</th><th>예상(분)</th><th>첫 구획</th><th>호실</th></tr>"; rows = (sm.floor_summary || []).map(s => `<tr class="rowc" data-n="${esc(s.first_node)}"><td>${esc(s.floor_id)}</td><td>${esc(s.building)}</td><td>${s.within_min}분 내</td><td>${s.eta_min ?? "–"}</td><td>${esc(s.first_node)}</td><td>${s.n_units}</td></tr>`).join(""); }
+  else { head = "<tr><th>건물</th><th>도달</th><th>예상(분)</th><th>첫 구획</th></tr>"; rows = (sm.building_summary || []).map(s => `<tr class="rowc" data-n="${esc(s.first_node)}"><td>${esc(s.building)}</td><td>${s.within_min}분 내</td><td>${s.eta_min ?? "–"}</td><td>${esc(s.first_node)}</td></tr>`).join(""); }
   W.innerHTML = rows ? `<table>${head}${rows}</table>` : '<div class="empty">60분 내 확산 예측 없음</div>';
   W.querySelectorAll("tr.rowc").forEach(tr => tr.onclick = () => { const n = tr.dataset.n; if (S.view === "2d") { const f = floorOfNode(n); if (f != null) { S.floor = f; buildFloorButtons(); } } if (!S.pick.includes(n)) S.pick.push(n); render(); drawChart(); });
 }
@@ -501,26 +793,28 @@ function drawChart() {
   const c = $("chart"); c.innerHTML = ""; const r = curRes();
   if (!r) { $("chartNote").textContent = ""; return; }
   const thr = thrOf(r), H = r.model ? r.model.horizon_steps : 12;
-  const ids = S.pick.length ? S.pick : (r.summary.predicted_spread_nodes || []).slice(0, 8).map(s => s.node);
-  $("chartNote").textContent = S.pick.length ? `(선택 ${S.pick.length}곳 · 다시 클릭하면 해제)` : "(지도 클릭으로 선택 · 기본은 빠른 순 8곳)";
+  const ids = S.pick.length ? S.pick : (r.summary.predicted_spread_nodes || []).slice().sort((x, y) => x.within_min - y.within_min).slice(0, 8).map(s => s.node);
+  $("chartNote").textContent = S.pick.length ? `(선택 ${S.pick.length}곳 · 다시 클릭하면 해제)` : "(지도 · 표를 눌러 선택 · 기본은 빠른 순 8곳)";
   const W = c.clientWidth || 380, Hh = c.clientHeight || 180, L = 34, R = 112, T = 10, B = 24;
   c.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
-  const X = k => L + (W - L - R) * k / (H - 1), Y = v => T + (Hh - T - B) * (1 - v);
+  const X = k => L + (W - L - R) * k / Math.max(1, H - 1), Y = v => T + (Hh - T - B) * (1 - v);
   const a = (t, at, txt) => { const e = document.createElementNS(c.namespaceURI, t); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; c.appendChild(e); return e; };
   [0, 0.5, 1].forEach(v => { a("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "#E3E6EC" }); a("text", { x: L - 4, y: Y(v) + 3.5, "font-size": 9.5, "text-anchor": "end", fill: "#6b6b6b" }, v); });
   a("line", { x1: L, x2: W - R, y1: Y(thr), y2: Y(thr), stroke: "#D7261E", "stroke-dasharray": "3 3" });
-  for (let k = 0; k < H; k++) a("text", { x: X(k), y: Hh - 8, "font-size": 9, "text-anchor": "middle", fill: "#6b6b6b" }, (k + 1) * 5);
+  for (let k = 0; k < H; k++) a("text", { x: X(k), y: Hh - 8, "font-size": 9, "text-anchor": "middle", fill: "#6b6b6b" }, (k + 1) * stepMin());
   a("text", { x: W - R + 4, y: Hh - 8, "font-size": 9, fill: "#6b6b6b" }, "분");
   a("line", { x1: X(S.step), x2: X(S.step), y1: T, y2: Hh - B, stroke: "#1F2660", opacity: .45 });
   const pal = ["#C55A11", "#2F55A4", "#1E6B3C", "#D7261E", "#7B4FA3", "#0F8B8D", "#B8860B", "#555"];
+  let drawn = 0;
   ids.forEach((n, i) => {
-    const p = probsOf(r, n); if (!p) return; const col = pal[i % pal.length];
-    a("polyline", { points: p.map((v, k) => `${X(k)},${Y(v)}`).join(" "), fill: "none", stroke: col, "stroke-width": 1.7 });
-    a("rect", { x: W - R + 8, y: T + i * 13, width: 10, height: 3, fill: col }); a("text", { x: W - R + 22, y: T + i * 13 + 4, "font-size": 9.5, fill: "#333" }, n);
+    const p = probsOf(r, n); const col = pal[i % pal.length];
+    if (p) { a("polyline", { points: p.map((v, k) => `${X(k)},${Y(v)}`).join(" "), fill: "none", stroke: col, "stroke-width": 1.7 }); drawn++; }
+    if (i < 12) { a("rect", { x: W - R + 8, y: T + i * 13, width: 10, height: 3, fill: p ? col : "#ccc" }); a("text", { x: W - R + 22, y: T + i * 13 + 4, "font-size": 9.5, fill: p ? "#333" : "#999" }, n + (p ? "" : " (확률 낮음)")); }
   });
   if (!ids.length) a("text", { x: (W - R) / 2, y: Hh / 2, "font-size": 11, "text-anchor": "middle", fill: "#6b6b6b" }, "표시할 구획 없음");
 }
 window.addEventListener("resize", () => { render(); drawChart(); });
+$("modeBtns").style.visibility = "hidden";
 reloadAll();
 </script>
 </body>

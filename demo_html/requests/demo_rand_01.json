@@ -1,8 +1,8 @@
 {
   "request_id": "demo_rand_01",
-  "description": "[랜덤 1] 모델·정답과 무관한 무작위 요청 — 발화 B18-F1-U03 · 풍속 10 m/s · 풍향 225 · 습도 60 %",
+  "description": "[랜덤 1] 모델·정답과 무관한 무작위 요청 — 발화 B19-F1-U02 · 풍속 10 m/s · 풍향 225 · 습도 60 %",
   "ignition_nodes": [
-    "B18-F1-U03"
+    "B19-F1-U02"
   ],
   "burning_nodes": [],
   "weather": {
