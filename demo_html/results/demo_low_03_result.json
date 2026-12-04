@@ -1,43 +1,39 @@
 {
   "request_id": "demo_low_03",
-  "generated_at": "2026-12-03 16:41:49",
+  "generated_at": "2026-12-04 18:41:03",
   "input": {
     "request_id": "demo_low_03",
     "ignition_nodes": [
       {
-        "node": "B128-F1",
-        "elapsed_min": 30.0
+        "node": "B16-F1-U02",
+        "elapsed_min": 15.0
       }
     ],
     "burning_nodes": [
       {
-        "node": "B128-F2",
-        "elapsed_min": 18.5
+        "node": "B16-F1-U01",
+        "elapsed_min": 9.2
       },
       {
-        "node": "B128-F3",
-        "elapsed_min": 4.4
-      },
-      {
-        "node": "B130-F1",
-        "elapsed_min": 18.8
+        "node": "B16-F2",
+        "elapsed_min": 1.0
       }
     ],
     "weather": {
-      "wind_speed_ms": 6.0,
-      "wind_dir_deg": 45.0,
-      "rh_pct": 30.0
+      "wind_speed_ms": 2.0,
+      "wind_dir_deg": 180.0,
+      "rh_pct": 90.0
     },
     "pick": {
       "group": "하위",
       "rank": 3,
       "split": "test",
-      "sample_id": 85083,
-      "t0_s": 1800,
-      "weather_code": "M23",
-      "f1": 0.0,
-      "n_label_new_60min": 0,
-      "n_pred_new_60min": 1
+      "sample_id": 8446,
+      "t0_s": 900,
+      "weather_code": "L59",
+      "f1": 0.444,
+      "n_label_new_60min": 2,
+      "n_pred_new_60min": 6
     }
   },
   "model": {
@@ -55,80 +51,180 @@
     "request_id": "demo_low_03",
     "ignition_nodes": [
       {
-        "node": "B128-F1",
-        "elapsed_min": 30.0
+        "node": "B16-F1-U02",
+        "elapsed_min": 15.0
       }
     ],
     "ignition_resolved": [
-      "B128-F1"
+      "B16-F1-U02"
     ],
     "burning_nodes_resolved": [
-      "B128-F2",
-      "B128-F3",
-      "B130-F1"
+      "B16-F1-U01",
+      "B16-F2"
     ],
-    "n_burning_t0": 4,
+    "n_burning_t0": 3,
     "burning_elapsed_min": {
-      "B128-F1": 30.0,
-      "B128-F2": 18.5,
-      "B128-F3": 4.4,
-      "B130-F1": 18.8
+      "B16-F1-U02": 15.0,
+      "B16-F1-U01": 9.2,
+      "B16-F2": 1.0
     },
     "elapsed_used": true,
     "eta_basis": "arrival",
     "weather": {
-      "wind_speed_ms": 6.0,
-      "wind_dir_deg": 45.0,
-      "rh_pct": 30.0
+      "wind_speed_ms": 2.0,
+      "wind_dir_deg": 180.0,
+      "rh_pct": 90.0
     },
     "weather_used": {
-      "wind_speed_ms": 6.0,
-      "wind_dir_deg": 45.0,
-      "rh_pct": 30.0,
-      "wind_speed_ms_input": 6.0,
-      "wind_dir_deg_input": 45.0,
-      "rh_pct_input": 30.0
+      "wind_speed_ms": 2.0,
+      "wind_dir_deg": 180.0,
+      "rh_pct": 90.0,
+      "wind_speed_ms_input": 2.0,
+      "wind_dir_deg_input": 180.0,
+      "rh_pct_input": 90.0
     },
     "threshold": 0.5,
     "predicted_spread_nodes": [
       {
-        "node": "B119-F2",
-        "floor_id": "B119-F2",
-        "building": "B119",
+        "node": "B31-F2",
+        "floor_id": "B31-F2",
+        "building": "B31",
+        "node_kind": "floor",
+        "first_step": 11,
+        "within_min": 55,
+        "eta_min": 53.2,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B31-F3",
+        "floor_id": "B31-F3",
+        "building": "B31",
+        "node_kind": "floor",
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 57.9,
+        "max_prob": 0.9957
+      },
+      {
+        "node": "B08-F2",
+        "floor_id": "B08-F2",
+        "building": "B08",
+        "node_kind": "floor",
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 58.1,
+        "max_prob": 0.9919
+      },
+      {
+        "node": "B08-F1-U02",
+        "floor_id": "B08-F1",
+        "building": "B08",
+        "node_kind": "unit",
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 58.4,
+        "max_prob": 0.9836
+      },
+      {
+        "node": "B08-F3",
+        "floor_id": "B08-F3",
+        "building": "B08",
         "node_kind": "floor",
         "first_step": 12,
         "within_min": 60,
         "eta_min": 58.5,
-        "max_prob": 0.9691
+        "max_prob": 0.9783
+      },
+      {
+        "node": "B50-F1",
+        "floor_id": "B50-F1",
+        "building": "B50",
+        "node_kind": "floor",
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 59.4,
+        "max_prob": 0.8366
       }
     ],
-    "n_spread_nodes": 1,
-    "n_spread_units": 0,
+    "n_spread_nodes": 6,
+    "n_spread_units": 1,
     "interior_spread_same_floor": [],
     "n_interior_units_same_floor": 0,
     "floor_summary": [
       {
-        "floor_id": "B119-F2",
-        "building": "B119",
+        "floor_id": "B31-F2",
+        "building": "B31",
+        "within_min": 55,
+        "first_node": "B31-F2",
+        "eta_min": 53.2,
+        "n_units": 0
+      },
+      {
+        "floor_id": "B31-F3",
+        "building": "B31",
         "within_min": 60,
-        "first_node": "B119-F2",
+        "first_node": "B31-F3",
+        "eta_min": 57.9,
+        "n_units": 0
+      },
+      {
+        "floor_id": "B08-F2",
+        "building": "B08",
+        "within_min": 60,
+        "first_node": "B08-F2",
+        "eta_min": 58.1,
+        "n_units": 0
+      },
+      {
+        "floor_id": "B08-F1",
+        "building": "B08",
+        "within_min": 60,
+        "first_node": "B08-F1-U02",
+        "eta_min": 58.4,
+        "n_units": 1
+      },
+      {
+        "floor_id": "B08-F3",
+        "building": "B08",
+        "within_min": 60,
+        "first_node": "B08-F3",
         "eta_min": 58.5,
+        "n_units": 0
+      },
+      {
+        "floor_id": "B50-F1",
+        "building": "B50",
+        "within_min": 60,
+        "first_node": "B50-F1",
+        "eta_min": 59.4,
         "n_units": 0
       }
     ],
-    "n_spread_floors": 1,
+    "n_spread_floors": 6,
     "building_summary": [
       {
-        "building": "B119",
+        "building": "B31",
+        "within_min": 55,
+        "first_node": "B31-F2",
+        "eta_min": 53.2
+      },
+      {
+        "building": "B08",
         "within_min": 60,
-        "first_node": "B119-F2",
-        "eta_min": 58.5
+        "first_node": "B08-F2",
+        "eta_min": 58.1
+      },
+      {
+        "building": "B50",
+        "within_min": 60,
+        "first_node": "B50-F1",
+        "eta_min": 59.4
       }
     ],
-    "n_spread_buildings": 1
+    "n_spread_buildings": 3
   },
   "probs": {
-    "B119-F2": [
+    "B08-F1-U02": [
       0.0,
       0.0,
       0.0,
@@ -139,10 +235,38 @@
       0.0,
       0.0,
       0.0,
-      0.0004,
-      0.9691
+      0.0002,
+      0.9836
     ],
-    "B128-F1": [
+    "B08-F2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0003,
+      0.9919
+    ],
+    "B08-F3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0001,
+      0.9783
+    ],
+    "B16-F1-U01": [
       1.0,
       1.0,
       1.0,
@@ -156,7 +280,7 @@
       1.0,
       1.0
     ],
-    "B128-F2": [
+    "B16-F1-U02": [
       1.0,
       1.0,
       1.0,
@@ -170,7 +294,7 @@
       1.0,
       1.0
     ],
-    "B128-F3": [
+    "B16-F2": [
       1.0,
       1.0,
       1.0,
@@ -184,51 +308,103 @@
       1.0,
       1.0
     ],
-    "B130-F1": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
+    "B31-F2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0003,
+      0.9914,
       1.0
+    ],
+    "B31-F3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0006,
+      0.9957
+    ],
+    "B50-F1": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.8366
     ]
   },
   "nodes": [
     {
-      "id": "B119-F2",
-      "kind": "floor",
-      "building": "B119",
-      "floor_id": "B119-F2"
+      "id": "B08-F1-U02",
+      "kind": "unit",
+      "building": "B08",
+      "floor_id": "B08-F1"
     },
     {
-      "id": "B128-F1",
+      "id": "B08-F2",
       "kind": "floor",
-      "building": "B128",
-      "floor_id": "B128-F1"
+      "building": "B08",
+      "floor_id": "B08-F2"
     },
     {
-      "id": "B128-F2",
+      "id": "B08-F3",
       "kind": "floor",
-      "building": "B128",
-      "floor_id": "B128-F2"
+      "building": "B08",
+      "floor_id": "B08-F3"
     },
     {
-      "id": "B128-F3",
-      "kind": "floor",
-      "building": "B128",
-      "floor_id": "B128-F3"
+      "id": "B16-F1-U01",
+      "kind": "unit",
+      "building": "B16",
+      "floor_id": "B16-F1"
     },
     {
-      "id": "B130-F1",
+      "id": "B16-F1-U02",
+      "kind": "unit",
+      "building": "B16",
+      "floor_id": "B16-F1"
+    },
+    {
+      "id": "B16-F2",
       "kind": "floor",
-      "building": "B130",
-      "floor_id": "B130-F1"
+      "building": "B16",
+      "floor_id": "B16-F2"
+    },
+    {
+      "id": "B31-F2",
+      "kind": "floor",
+      "building": "B31",
+      "floor_id": "B31-F2"
+    },
+    {
+      "id": "B31-F3",
+      "kind": "floor",
+      "building": "B31",
+      "floor_id": "B31-F3"
+    },
+    {
+      "id": "B50-F1",
+      "kind": "floor",
+      "building": "B50",
+      "floor_id": "B50-F1"
     }
   ]
 }

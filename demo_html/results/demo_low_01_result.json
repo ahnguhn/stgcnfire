@@ -1,12 +1,12 @@
 {
   "request_id": "demo_low_01",
-  "generated_at": "2026-12-03 16:41:48",
+  "generated_at": "2026-12-04 18:41:03",
   "input": {
     "request_id": "demo_low_01",
     "ignition_nodes": [
       {
         "node": "B160-F1",
-        "elapsed_min": 15.0
+        "elapsed_min": 30.0
       }
     ],
     "burning_nodes": [],
@@ -19,11 +19,11 @@
       "group": "하위",
       "rank": 1,
       "split": "test",
-      "sample_id": 103690,
-      "t0_s": 900,
+      "sample_id": 103691,
+      "t0_s": 1800,
       "weather_code": "M36",
       "f1": 0.0,
-      "n_label_new_60min": 7,
+      "n_label_new_60min": 8,
       "n_pred_new_60min": 0
     }
   },
@@ -43,7 +43,7 @@
     "ignition_nodes": [
       {
         "node": "B160-F1",
-        "elapsed_min": 15.0
+        "elapsed_min": 30.0
       }
     ],
     "ignition_resolved": [
@@ -52,7 +52,7 @@
     "burning_nodes_resolved": [],
     "n_burning_t0": 1,
     "burning_elapsed_min": {
-      "B160-F1": 15.0
+      "B160-F1": 30.0
     },
     "elapsed_used": true,
     "eta_basis": "arrival",

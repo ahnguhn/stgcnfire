@@ -1,10 +1,10 @@
 {
   "request_id": "demo_rand_03",
-  "generated_at": "2026-12-03 16:41:50",
+  "generated_at": "2026-12-04 18:41:03",
   "input": {
     "request_id": "demo_rand_03",
     "ignition_nodes": [
-      "B42-F1-U01"
+      "B42-F1-U02"
     ],
     "burning_nodes": [],
     "weather": {
@@ -32,10 +32,10 @@
   "summary": {
     "request_id": "demo_rand_03",
     "ignition_nodes": [
-      "B42-F1-U01"
+      "B42-F1-U02"
     ],
     "ignition_resolved": [
-      "B42-F1-U01"
+      "B42-F1-U02"
     ],
     "burning_nodes_resolved": [],
     "n_burning_t0": 1,
@@ -58,33 +58,13 @@
     "threshold": 0.5,
     "predicted_spread_nodes": [
       {
-        "node": "B42-F1-U02",
+        "node": "B42-F1-U01",
         "floor_id": "B42-F1",
         "building": "B42",
         "node_kind": "unit",
         "first_step": 1,
         "within_min": 5,
-        "eta_min": 1.9,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B42-F1-U05",
-        "floor_id": "B42-F1",
-        "building": "B42",
-        "node_kind": "unit",
-        "first_step": 1,
-        "within_min": 5,
-        "eta_min": 1.9,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B42-F1-U04",
-        "floor_id": "B42-F1",
-        "building": "B42",
-        "node_kind": "unit",
-        "first_step": 1,
-        "within_min": 5,
-        "eta_min": 3.9,
+        "eta_min": 2.9,
         "max_prob": 1.0
       },
       {
@@ -94,7 +74,27 @@
         "node_kind": "unit",
         "first_step": 1,
         "within_min": 5,
-        "eta_min": 4.8,
+        "eta_min": 2.9,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B42-F1-U05",
+        "floor_id": "B42-F1",
+        "building": "B42",
+        "node_kind": "unit",
+        "first_step": 1,
+        "within_min": 5,
+        "eta_min": 4.9,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B42-F1-U04",
+        "floor_id": "B42-F1",
+        "building": "B42",
+        "node_kind": "unit",
+        "first_step": 2,
+        "within_min": 10,
+        "eta_min": 6.9,
         "max_prob": 1.0
       },
       {
@@ -104,7 +104,7 @@
         "node_kind": "floor",
         "first_step": 2,
         "within_min": 10,
-        "eta_min": 5.0,
+        "eta_min": 7.0,
         "max_prob": 1.0
       },
       {
@@ -114,7 +114,7 @@
         "node_kind": "floor",
         "first_step": 2,
         "within_min": 10,
-        "eta_min": 6.0,
+        "eta_min": 8.2,
         "max_prob": 1.0
       },
       {
@@ -124,7 +124,7 @@
         "node_kind": "floor",
         "first_step": 3,
         "within_min": 15,
-        "eta_min": 11.5,
+        "eta_min": 14.0,
         "max_prob": 1.0
       },
       {
@@ -134,7 +134,7 @@
         "node_kind": "floor",
         "first_step": 3,
         "within_min": 15,
-        "eta_min": 11.8,
+        "eta_min": 14.8,
         "max_prob": 1.0
       },
       {
@@ -142,9 +142,9 @@
         "floor_id": "B21-F2",
         "building": "B21",
         "node_kind": "floor",
-        "first_step": 3,
-        "within_min": 15,
-        "eta_min": 13.4,
+        "first_step": 5,
+        "within_min": 25,
+        "eta_min": 20.2,
         "max_prob": 1.0
       },
       {
@@ -152,19 +152,9 @@
         "floor_id": "B21-F1",
         "building": "B21",
         "node_kind": "unit",
-        "first_step": 4,
-        "within_min": 20,
-        "eta_min": 17.6,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B21-F1-U02",
-        "floor_id": "B21-F1",
-        "building": "B21",
-        "node_kind": "unit",
-        "first_step": 4,
-        "within_min": 20,
-        "eta_min": 17.6,
+        "first_step": 5,
+        "within_min": 25,
+        "eta_min": 23.9,
         "max_prob": 1.0
       },
       {
@@ -172,19 +162,19 @@
         "floor_id": "B21-F1",
         "building": "B21",
         "node_kind": "unit",
-        "first_step": 4,
-        "within_min": 20,
-        "eta_min": 17.6,
+        "first_step": 5,
+        "within_min": 25,
+        "eta_min": 23.9,
         "max_prob": 1.0
       },
       {
-        "node": "B21-F3",
-        "floor_id": "B21-F3",
+        "node": "B21-F1-U02",
+        "floor_id": "B21-F1",
         "building": "B21",
-        "node_kind": "floor",
-        "first_step": 5,
-        "within_min": 25,
-        "eta_min": 24.9,
+        "node_kind": "unit",
+        "first_step": 6,
+        "within_min": 30,
+        "eta_min": 25.9,
         "max_prob": 1.0
       },
       {
@@ -194,7 +184,17 @@
         "node_kind": "floor",
         "first_step": 6,
         "within_min": 30,
-        "eta_min": 25.6,
+        "eta_min": 28.1,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B21-F3",
+        "floor_id": "B21-F3",
+        "building": "B21",
+        "node_kind": "floor",
+        "first_step": 7,
+        "within_min": 35,
+        "eta_min": 31.5,
         "max_prob": 1.0
       },
       {
@@ -202,19 +202,9 @@
         "floor_id": "B28-F2",
         "building": "B28",
         "node_kind": "floor",
-        "first_step": 10,
-        "within_min": 50,
-        "eta_min": 46.9,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B28-F3",
-        "floor_id": "B28-F3",
-        "building": "B28",
-        "node_kind": "floor",
-        "first_step": 10,
-        "within_min": 50,
-        "eta_min": 48.8,
+        "first_step": 11,
+        "within_min": 55,
+        "eta_min": 52.5,
         "max_prob": 1.0
       },
       {
@@ -222,19 +212,9 @@
         "floor_id": "B14-F2",
         "building": "B14",
         "node_kind": "floor",
-        "first_step": 10,
-        "within_min": 50,
-        "eta_min": 49.2,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B28-F1-U01",
-        "floor_id": "B28-F1",
-        "building": "B28",
-        "node_kind": "unit",
-        "first_step": 10,
-        "within_min": 50,
-        "eta_min": 49.3,
+        "first_step": 11,
+        "within_min": 55,
+        "eta_min": 53.9,
         "max_prob": 1.0
       },
       {
@@ -242,9 +222,9 @@
         "floor_id": "B28-F1",
         "building": "B28",
         "node_kind": "unit",
-        "first_step": 10,
-        "within_min": 50,
-        "eta_min": 49.3,
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 55.6,
         "max_prob": 1.0
       },
       {
@@ -252,103 +232,73 @@
         "floor_id": "B33-F1",
         "building": "B33",
         "node_kind": "floor",
-        "first_step": 11,
-        "within_min": 55,
-        "eta_min": 50.0,
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 55.8,
         "max_prob": 1.0
       },
       {
-        "node": "B07-F1-U01",
-        "floor_id": "B07-F1",
-        "building": "B07",
-        "node_kind": "unit",
-        "first_step": 11,
-        "within_min": 55,
-        "eta_min": 52.9,
-        "max_prob": 1.0
+        "node": "B28-F3",
+        "floor_id": "B28-F3",
+        "building": "B28",
+        "node_kind": "floor",
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 56.2,
+        "max_prob": 0.9999
       },
       {
         "node": "B07-F1-U02",
         "floor_id": "B07-F1",
         "building": "B07",
         "node_kind": "unit",
-        "first_step": 11,
-        "within_min": 55,
-        "eta_min": 52.9,
-        "max_prob": 1.0
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 58.5,
+        "max_prob": 0.9787
       },
       {
         "node": "B07-F1-U03",
         "floor_id": "B07-F1",
         "building": "B07",
         "node_kind": "unit",
-        "first_step": 11,
-        "within_min": 55,
-        "eta_min": 52.9,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B07-F2",
-        "floor_id": "B07-F2",
-        "building": "B07",
-        "node_kind": "floor",
-        "first_step": 11,
-        "within_min": 55,
-        "eta_min": 55.0,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B07-F3",
-        "floor_id": "B07-F3",
-        "building": "B07",
-        "node_kind": "floor",
         "first_step": 12,
         "within_min": 60,
-        "eta_min": 56.3,
-        "max_prob": 0.9997
+        "eta_min": 58.5,
+        "max_prob": 0.9787
       },
       {
-        "node": "B14-F1",
-        "floor_id": "B14-F1",
-        "building": "B14",
-        "node_kind": "floor",
+        "node": "B28-F1-U01",
+        "floor_id": "B28-F1",
+        "building": "B28",
+        "node_kind": "unit",
         "first_step": 12,
         "within_min": 60,
-        "eta_min": 59.2,
-        "max_prob": 0.8555
+        "eta_min": 58.5,
+        "max_prob": 0.9801
+      },
+      {
+        "node": "B07-F1-U01",
+        "floor_id": "B07-F1",
+        "building": "B07",
+        "node_kind": "unit",
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 60.0,
+        "max_prob": 0.5266
       }
     ],
-    "n_spread_nodes": 26,
+    "n_spread_nodes": 23,
     "n_spread_units": 12,
     "interior_spread_same_floor": [
       {
-        "node": "B42-F1-U02",
+        "node": "B42-F1-U01",
         "floor_id": "B42-F1",
         "building": "B42",
         "node_kind": "unit",
         "first_step": 1,
         "within_min": 5,
-        "eta_min": 1.9,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B42-F1-U05",
-        "floor_id": "B42-F1",
-        "building": "B42",
-        "node_kind": "unit",
-        "first_step": 1,
-        "within_min": 5,
-        "eta_min": 1.9,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B42-F1-U04",
-        "floor_id": "B42-F1",
-        "building": "B42",
-        "node_kind": "unit",
-        "first_step": 1,
-        "within_min": 5,
-        "eta_min": 3.9,
+        "eta_min": 2.9,
         "max_prob": 1.0
       },
       {
@@ -358,7 +308,27 @@
         "node_kind": "unit",
         "first_step": 1,
         "within_min": 5,
-        "eta_min": 4.8,
+        "eta_min": 2.9,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B42-F1-U05",
+        "floor_id": "B42-F1",
+        "building": "B42",
+        "node_kind": "unit",
+        "first_step": 1,
+        "within_min": 5,
+        "eta_min": 4.9,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B42-F1-U04",
+        "floor_id": "B42-F1",
+        "building": "B42",
+        "node_kind": "unit",
+        "first_step": 2,
+        "within_min": 10,
+        "eta_min": 6.9,
         "max_prob": 1.0
       }
     ],
@@ -368,8 +338,8 @@
         "floor_id": "B42-F1",
         "building": "B42",
         "within_min": 5,
-        "first_node": "B42-F1-U02",
-        "eta_min": 1.9,
+        "first_node": "B42-F1-U01",
+        "eta_min": 2.9,
         "n_units": 4
       },
       {
@@ -377,7 +347,7 @@
         "building": "B58",
         "within_min": 10,
         "first_node": "B58-F1",
-        "eta_min": 5.0,
+        "eta_min": 7.0,
         "n_units": 0
       },
       {
@@ -385,7 +355,7 @@
         "building": "B46",
         "within_min": 10,
         "first_node": "B46-F1",
-        "eta_min": 6.0,
+        "eta_min": 8.2,
         "n_units": 0
       },
       {
@@ -393,7 +363,7 @@
         "building": "B42",
         "within_min": 15,
         "first_node": "B42-F2",
-        "eta_min": 11.5,
+        "eta_min": 14.0,
         "n_units": 0
       },
       {
@@ -401,163 +371,139 @@
         "building": "B38",
         "within_min": 15,
         "first_node": "B38-F1",
-        "eta_min": 11.8,
+        "eta_min": 14.8,
         "n_units": 0
       },
       {
         "floor_id": "B21-F2",
         "building": "B21",
-        "within_min": 15,
+        "within_min": 25,
         "first_node": "B21-F2",
-        "eta_min": 13.4,
+        "eta_min": 20.2,
         "n_units": 0
       },
       {
         "floor_id": "B21-F1",
         "building": "B21",
-        "within_min": 20,
-        "first_node": "B21-F1-U01",
-        "eta_min": 17.6,
-        "n_units": 3
-      },
-      {
-        "floor_id": "B21-F3",
-        "building": "B21",
         "within_min": 25,
-        "first_node": "B21-F3",
-        "eta_min": 24.9,
-        "n_units": 0
+        "first_node": "B21-F1-U01",
+        "eta_min": 23.9,
+        "n_units": 3
       },
       {
         "floor_id": "B42-F3",
         "building": "B42",
         "within_min": 30,
         "first_node": "B42-F3",
-        "eta_min": 25.6,
+        "eta_min": 28.1,
+        "n_units": 0
+      },
+      {
+        "floor_id": "B21-F3",
+        "building": "B21",
+        "within_min": 35,
+        "first_node": "B21-F3",
+        "eta_min": 31.5,
         "n_units": 0
       },
       {
         "floor_id": "B28-F2",
         "building": "B28",
-        "within_min": 50,
+        "within_min": 55,
         "first_node": "B28-F2",
-        "eta_min": 46.9,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B28-F3",
-        "building": "B28",
-        "within_min": 50,
-        "first_node": "B28-F3",
-        "eta_min": 48.8,
+        "eta_min": 52.5,
         "n_units": 0
       },
       {
         "floor_id": "B14-F2",
         "building": "B14",
-        "within_min": 50,
+        "within_min": 55,
         "first_node": "B14-F2",
-        "eta_min": 49.2,
+        "eta_min": 53.9,
         "n_units": 0
       },
       {
         "floor_id": "B28-F1",
         "building": "B28",
-        "within_min": 50,
-        "first_node": "B28-F1-U01",
-        "eta_min": 49.3,
+        "within_min": 60,
+        "first_node": "B28-F1-U02",
+        "eta_min": 55.6,
         "n_units": 2
       },
       {
         "floor_id": "B33-F1",
         "building": "B33",
-        "within_min": 55,
+        "within_min": 60,
         "first_node": "B33-F1",
-        "eta_min": 50.0,
+        "eta_min": 55.8,
+        "n_units": 0
+      },
+      {
+        "floor_id": "B28-F3",
+        "building": "B28",
+        "within_min": 60,
+        "first_node": "B28-F3",
+        "eta_min": 56.2,
         "n_units": 0
       },
       {
         "floor_id": "B07-F1",
         "building": "B07",
-        "within_min": 55,
-        "first_node": "B07-F1-U01",
-        "eta_min": 52.9,
+        "within_min": 60,
+        "first_node": "B07-F1-U02",
+        "eta_min": 58.5,
         "n_units": 3
-      },
-      {
-        "floor_id": "B07-F2",
-        "building": "B07",
-        "within_min": 55,
-        "first_node": "B07-F2",
-        "eta_min": 55.0,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B07-F3",
-        "building": "B07",
-        "within_min": 60,
-        "first_node": "B07-F3",
-        "eta_min": 56.3,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B14-F1",
-        "building": "B14",
-        "within_min": 60,
-        "first_node": "B14-F1",
-        "eta_min": 59.2,
-        "n_units": 0
       }
     ],
-    "n_spread_floors": 18,
+    "n_spread_floors": 15,
     "building_summary": [
       {
         "building": "B58",
         "within_min": 10,
         "first_node": "B58-F1",
-        "eta_min": 5.0
+        "eta_min": 7.0
       },
       {
         "building": "B46",
         "within_min": 10,
         "first_node": "B46-F1",
-        "eta_min": 6.0
+        "eta_min": 8.2
       },
       {
         "building": "B38",
         "within_min": 15,
         "first_node": "B38-F1",
-        "eta_min": 11.8
+        "eta_min": 14.8
       },
       {
         "building": "B21",
-        "within_min": 15,
+        "within_min": 25,
         "first_node": "B21-F2",
-        "eta_min": 13.4
+        "eta_min": 20.2
       },
       {
         "building": "B28",
-        "within_min": 50,
+        "within_min": 55,
         "first_node": "B28-F2",
-        "eta_min": 46.9
+        "eta_min": 52.5
       },
       {
         "building": "B14",
-        "within_min": 50,
+        "within_min": 55,
         "first_node": "B14-F2",
-        "eta_min": 49.2
+        "eta_min": 53.9
       },
       {
         "building": "B33",
-        "within_min": 55,
+        "within_min": 60,
         "first_node": "B33-F1",
-        "eta_min": 50.0
+        "eta_min": 55.8
       },
       {
         "building": "B07",
-        "within_min": 55,
-        "first_node": "B07-F1-U01",
-        "eta_min": 52.9
+        "within_min": 60,
+        "first_node": "B07-F1-U02",
+        "eta_min": 58.5
       }
     ],
     "n_spread_buildings": 8
@@ -573,9 +519,9 @@
       0.0,
       0.0,
       0.0,
-      0.0016,
-      0.9913,
-      1.0
+      0.0,
+      0.0,
+      0.5266
     ],
     "B07-F1-U02": [
       0.0,
@@ -587,9 +533,9 @@
       0.0,
       0.0,
       0.0,
-      0.0016,
-      0.9913,
-      1.0
+      0.0,
+      0.0001,
+      0.9787
     ],
     "B07-F1-U03": [
       0.0,
@@ -601,51 +547,9 @@
       0.0,
       0.0,
       0.0,
-      0.0016,
-      0.9913,
-      1.0
-    ],
-    "B07-F2": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.5202,
-      1.0
-    ],
-    "B07-F3": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0533,
-      0.9997
-    ],
-    "B14-F1": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
       0.0,
       0.0001,
-      0.8555
+      0.9787
     ],
     "B14-F2": [
       0.0,
@@ -656,17 +560,17 @@
       0.0,
       0.0,
       0.0,
-      0.0001,
-      0.8434,
-      1.0,
+      0.0,
+      0.0,
+      0.9394,
       1.0
     ],
     "B21-F1-U01": [
       0.0,
       0.0,
-      0.0033,
-      0.9957,
-      1.0,
+      0.0,
+      0.0,
+      0.9432,
       1.0,
       1.0,
       1.0,
@@ -678,9 +582,9 @@
     "B21-F1-U02": [
       0.0,
       0.0,
-      0.0033,
-      0.9957,
-      1.0,
+      0.0,
+      0.0,
+      0.0959,
       1.0,
       1.0,
       1.0,
@@ -692,9 +596,9 @@
     "B21-F1-U03": [
       0.0,
       0.0,
-      0.0033,
-      0.9957,
-      1.0,
+      0.0,
+      0.0,
+      0.9432,
       1.0,
       1.0,
       1.0,
@@ -705,9 +609,9 @@
     ],
     "B21-F2": [
       0.0,
-      0.0005,
-      0.9744,
-      1.0,
+      0.0,
+      0.0,
+      0.3574,
       1.0,
       1.0,
       1.0,
@@ -722,9 +626,9 @@
       0.0,
       0.0,
       0.0,
-      0.5598,
-      1.0,
-      1.0,
+      0.0,
+      0.0198,
+      0.9999,
       1.0,
       1.0,
       1.0,
@@ -740,10 +644,10 @@
       0.0,
       0.0,
       0.0,
+      0.0,
+      0.0,
       0.0001,
-      0.8126,
-      1.0,
-      1.0
+      0.9801
     ],
     "B28-F1-U02": [
       0.0,
@@ -754,9 +658,9 @@
       0.0,
       0.0,
       0.0,
-      0.0001,
-      0.8126,
-      1.0,
+      0.0,
+      0.0,
+      0.1929,
       1.0
     ],
     "B28-F2": [
@@ -768,9 +672,9 @@
       0.0,
       0.0,
       0.0,
-      0.0143,
-      0.999,
-      1.0,
+      0.0,
+      0.0015,
+      0.9983,
       1.0
     ],
     "B28-F3": [
@@ -782,10 +686,10 @@
       0.0,
       0.0,
       0.0,
-      0.0002,
-      0.9336,
-      1.0,
-      1.0
+      0.0,
+      0.0,
+      0.0465,
+      0.9999
     ],
     "B33-F1": [
       0.0,
@@ -797,14 +701,14 @@
       0.0,
       0.0,
       0.0,
-      0.4827,
-      1.0,
+      0.0,
+      0.1047,
       1.0
     ],
     "B38-F1": [
       0.0,
-      0.0189,
-      0.9993,
+      0.0,
+      0.6489,
       1.0,
       1.0,
       1.0,
@@ -816,7 +720,7 @@
       1.0
     ],
     "B42-F1-U01": [
-      1.0,
+      0.9952,
       1.0,
       1.0,
       1.0,
@@ -830,7 +734,7 @@
       1.0
     ],
     "B42-F1-U02": [
-      0.9989,
+      1.0,
       1.0,
       1.0,
       1.0,
@@ -844,7 +748,7 @@
       1.0
     ],
     "B42-F1-U03": [
-      0.6059,
+      0.9952,
       1.0,
       1.0,
       1.0,
@@ -858,8 +762,8 @@
       1.0
     ],
     "B42-F1-U04": [
-      0.9232,
-      1.0,
+      0.0083,
+      0.9997,
       1.0,
       1.0,
       1.0,
@@ -872,7 +776,7 @@
       1.0
     ],
     "B42-F1-U05": [
-      0.9989,
+      0.5678,
       1.0,
       1.0,
       1.0,
@@ -887,8 +791,8 @@
     ],
     "B42-F2": [
       0.0,
-      0.0324,
-      0.9996,
+      0.0,
+      0.9209,
       1.0,
       1.0,
       1.0,
@@ -904,8 +808,8 @@
       0.0,
       0.0,
       0.0,
-      0.2221,
-      0.9999,
+      0.0004,
+      0.9927,
       1.0,
       1.0,
       1.0,
@@ -914,8 +818,8 @@
       1.0
     ],
     "B46-F1": [
-      0.0906,
-      0.9999,
+      0.0002,
+      0.9893,
       1.0,
       1.0,
       1.0,
@@ -928,8 +832,8 @@
       1.0
     ],
     "B58-F1": [
-      0.4914,
-      1.0,
+      0.0059,
+      0.9996,
       1.0,
       1.0,
       1.0,
@@ -960,24 +864,6 @@
       "kind": "unit",
       "building": "B07",
       "floor_id": "B07-F1"
-    },
-    {
-      "id": "B07-F2",
-      "kind": "floor",
-      "building": "B07",
-      "floor_id": "B07-F2"
-    },
-    {
-      "id": "B07-F3",
-      "kind": "floor",
-      "building": "B07",
-      "floor_id": "B07-F3"
-    },
-    {
-      "id": "B14-F1",
-      "kind": "floor",
-      "building": "B14",
-      "floor_id": "B14-F1"
     },
     {
       "id": "B14-F2",

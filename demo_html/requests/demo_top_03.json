@@ -1,32 +1,24 @@
 {
   "request_id": "demo_top_03",
-  "description": "[상위 3] test 샘플 89117 · t0 5분 · 기상 M69 · 칸 F1 1.000 · 60분 내 새 착화 정답 313 / 예측 313",
+  "description": "[상위 3] test 샘플 93812 · t0 0분 · 기상 L19 · 칸 F1 1.000 · 60분 내 새 착화 정답 234 / 예측 234",
   "ignition_nodes": [
-    {
-      "node": "B136-F1-U03",
-      "elapsed_min": 5.0
-    }
+    "B144-F1-U02"
   ],
-  "burning_nodes": [
-    {
-      "node": "B136-F1-U02",
-      "elapsed_min": 2.2
-    }
-  ],
+  "burning_nodes": [],
   "weather": {
-    "wind_speed_ms": 6.0,
-    "wind_dir_deg": 225.0,
+    "wind_speed_ms": 2.0,
+    "wind_dir_deg": 0.0,
     "rh_pct": 90.0
   },
   "pick": {
     "group": "상위",
     "rank": 3,
     "split": "test",
-    "sample_id": 89117,
-    "t0_s": 300,
-    "weather_code": "M69",
+    "sample_id": 93812,
+    "t0_s": 0,
+    "weather_code": "L19",
     "f1": 1.0,
-    "n_label_new_60min": 313,
-    "n_pred_new_60min": 313
+    "n_label_new_60min": 234,
+    "n_pred_new_60min": 234
   }
 }

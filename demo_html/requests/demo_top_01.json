@@ -1,24 +1,356 @@
 {
   "request_id": "demo_top_01",
-  "description": "[상위 1] test 샘플 88604 · t0 0분 · 기상 N09 · 칸 F1 1.000 · 60분 내 새 착화 정답 313 / 예측 313",
+  "description": "[상위 1] test 샘플 63251 · t0 30분 · 기상 L63 · 칸 F1 1.000 · 60분 내 새 착화 정답 271 / 예측 271",
   "ignition_nodes": [
-    "B136-F1-U01"
+    {
+      "node": "B112-F1-U02",
+      "elapsed_min": 30.0
+    }
   ],
-  "burning_nodes": [],
+  "burning_nodes": [
+    {
+      "node": "B99-F1",
+      "elapsed_min": 6.6
+    },
+    {
+      "node": "B100-F1-U05",
+      "elapsed_min": 2.1
+    },
+    {
+      "node": "B100-F2-U02",
+      "elapsed_min": 2.7
+    },
+    {
+      "node": "B101-F1",
+      "elapsed_min": 7.9
+    },
+    {
+      "node": "B112-F1-U01",
+      "elapsed_min": 26.3
+    },
+    {
+      "node": "B112-F1-U03",
+      "elapsed_min": 24.8
+    },
+    {
+      "node": "B112-F1-U04",
+      "elapsed_min": 21.1
+    },
+    {
+      "node": "B113-F1-U01",
+      "elapsed_min": 14.5
+    },
+    {
+      "node": "B113-F1-U02",
+      "elapsed_min": 14.5
+    },
+    {
+      "node": "B113-F1-U03",
+      "elapsed_min": 12.1
+    },
+    {
+      "node": "B113-F1-U04",
+      "elapsed_min": 12.5
+    },
+    {
+      "node": "B113-F1-U05",
+      "elapsed_min": 14.5
+    },
+    {
+      "node": "B113-F1-U06",
+      "elapsed_min": 14.5
+    },
+    {
+      "node": "B113-F1-U07",
+      "elapsed_min": 12.1
+    },
+    {
+      "node": "B113-F1-U08",
+      "elapsed_min": 10.9
+    },
+    {
+      "node": "B113-F1-U09",
+      "elapsed_min": 8.8
+    },
+    {
+      "node": "B124-F1-U01",
+      "elapsed_min": 16.8
+    },
+    {
+      "node": "B124-F1-U02",
+      "elapsed_min": 18.8
+    },
+    {
+      "node": "B125-F1-U01",
+      "elapsed_min": 13.8
+    },
+    {
+      "node": "B125-F1-U02",
+      "elapsed_min": 12.4
+    },
+    {
+      "node": "B125-F1-U03",
+      "elapsed_min": 12.4
+    },
+    {
+      "node": "B125-F1-U04",
+      "elapsed_min": 8.8
+    },
+    {
+      "node": "B125-F1-U05",
+      "elapsed_min": 7.4
+    },
+    {
+      "node": "B125-F1-U06",
+      "elapsed_min": 7.4
+    },
+    {
+      "node": "B125-F1-U07",
+      "elapsed_min": 10.4
+    },
+    {
+      "node": "B125-F1-U08",
+      "elapsed_min": 10.4
+    },
+    {
+      "node": "B125-F1-U10",
+      "elapsed_min": 7.4
+    },
+    {
+      "node": "B125-F1-U11",
+      "elapsed_min": 7.4
+    },
+    {
+      "node": "B125-F1-U12",
+      "elapsed_min": 1.9
+    },
+    {
+      "node": "B125-F1-U13",
+      "elapsed_min": 1.7
+    },
+    {
+      "node": "B125-F1-U14",
+      "elapsed_min": 1.7
+    },
+    {
+      "node": "B125-F1-U15",
+      "elapsed_min": 1.7
+    },
+    {
+      "node": "B125-F1-U16",
+      "elapsed_min": 1.7
+    },
+    {
+      "node": "B125-F1-U17",
+      "elapsed_min": 7.1
+    },
+    {
+      "node": "B125-F1-U18",
+      "elapsed_min": 4.6
+    },
+    {
+      "node": "B125-F1-U19",
+      "elapsed_min": 3.8
+    },
+    {
+      "node": "B125-F1-U20",
+      "elapsed_min": 0.8
+    },
+    {
+      "node": "B125-F1-U23",
+      "elapsed_min": 2.6
+    },
+    {
+      "node": "B125-F1-U24",
+      "elapsed_min": 2.6
+    },
+    {
+      "node": "B125-F1-U25",
+      "elapsed_min": 0.5
+    },
+    {
+      "node": "B125-F1-U35",
+      "elapsed_min": 13.8
+    },
+    {
+      "node": "B125-F1-U38",
+      "elapsed_min": 10.4
+    },
+    {
+      "node": "B125-F2-U01",
+      "elapsed_min": 13.9
+    },
+    {
+      "node": "B125-F2-U02",
+      "elapsed_min": 12.4
+    },
+    {
+      "node": "B125-F2-U03",
+      "elapsed_min": 12.4
+    },
+    {
+      "node": "B125-F2-U04",
+      "elapsed_min": 12.4
+    },
+    {
+      "node": "B125-F2-U05",
+      "elapsed_min": 6.7
+    },
+    {
+      "node": "B125-F2-U07",
+      "elapsed_min": 3.8
+    },
+    {
+      "node": "B125-F2-U08",
+      "elapsed_min": 2.3
+    },
+    {
+      "node": "B125-F2-U09",
+      "elapsed_min": 5.2
+    },
+    {
+      "node": "B125-F2-U10",
+      "elapsed_min": 5.2
+    },
+    {
+      "node": "B125-F2-U16",
+      "elapsed_min": 11.0
+    },
+    {
+      "node": "B125-F2-U17",
+      "elapsed_min": 10.9
+    },
+    {
+      "node": "B125-F2-U18",
+      "elapsed_min": 9.5
+    },
+    {
+      "node": "B125-F2-U19",
+      "elapsed_min": 9.1
+    },
+    {
+      "node": "B125-F2-U20",
+      "elapsed_min": 5.8
+    },
+    {
+      "node": "B125-F2-U21",
+      "elapsed_min": 3.4
+    },
+    {
+      "node": "B125-F2-U22",
+      "elapsed_min": 1.9
+    },
+    {
+      "node": "B125-F2-U23",
+      "elapsed_min": 1.9
+    },
+    {
+      "node": "B125-F2-U27",
+      "elapsed_min": 12.4
+    },
+    {
+      "node": "B125-F2-U28",
+      "elapsed_min": 8.1
+    },
+    {
+      "node": "B125-F2-U29",
+      "elapsed_min": 6.7
+    },
+    {
+      "node": "B125-F2-U30",
+      "elapsed_min": 5.8
+    },
+    {
+      "node": "B125-F2-U31",
+      "elapsed_min": 3.4
+    },
+    {
+      "node": "B125-F2-U32",
+      "elapsed_min": 3.9
+    },
+    {
+      "node": "B125-F2-U35",
+      "elapsed_min": 2.4
+    },
+    {
+      "node": "B125-F3-U08",
+      "elapsed_min": 1.1
+    },
+    {
+      "node": "B125-F3-U09",
+      "elapsed_min": 4.0
+    },
+    {
+      "node": "B125-F3-U10",
+      "elapsed_min": 4.0
+    },
+    {
+      "node": "B125-F3-U11",
+      "elapsed_min": 0.7
+    },
+    {
+      "node": "B136-F1-U01",
+      "elapsed_min": 4.3
+    },
+    {
+      "node": "B136-F1-U02",
+      "elapsed_min": 4.3
+    },
+    {
+      "node": "B136-F1-U03",
+      "elapsed_min": 1.5
+    },
+    {
+      "node": "B136-F2",
+      "elapsed_min": 2.9
+    },
+    {
+      "node": "B147-F1-U02",
+      "elapsed_min": 1.5
+    },
+    {
+      "node": "B147-F1-U03",
+      "elapsed_min": 4.3
+    },
+    {
+      "node": "B147-F1-U04",
+      "elapsed_min": 4.3
+    },
+    {
+      "node": "B147-F1-U05",
+      "elapsed_min": 4.3
+    },
+    {
+      "node": "B147-F1-U06",
+      "elapsed_min": 4.3
+    },
+    {
+      "node": "B147-F1-U07",
+      "elapsed_min": 4.3
+    },
+    {
+      "node": "B147-F1-U08",
+      "elapsed_min": 2.9
+    },
+    {
+      "node": "B147-F2",
+      "elapsed_min": 2.9
+    }
+  ],
   "weather": {
-    "wind_speed_ms": 0.0,
-    "wind_dir_deg": null,
-    "rh_pct": 90.0
+    "wind_speed_ms": 2.0,
+    "wind_dir_deg": 225.0,
+    "rh_pct": 30.0
   },
   "pick": {
     "group": "상위",
     "rank": 1,
     "split": "test",
-    "sample_id": 88604,
-    "t0_s": 0,
-    "weather_code": "N09",
+    "sample_id": 63251,
+    "t0_s": 1800,
+    "weather_code": "L63",
     "f1": 1.0,
-    "n_label_new_60min": 313,
-    "n_pred_new_60min": 313
+    "n_label_new_60min": 271,
+    "n_pred_new_60min": 271
   }
 }

@@ -1,68 +1,80 @@
 {
   "request_id": "demo_low_05",
-  "description": "[하위 5] test 샘플 29323 · t0 30분 · 기상 M76 · 칸 F1 0.152 · 60분 내 새 착화 정답 2 / 예측 31",
+  "description": "[하위 5] test 샘플 17963 · t0 30분 · 기상 H43 · 칸 F1 0.585 · 60분 내 새 착화 정답 27 / 예측 15",
   "ignition_nodes": [
     {
-      "node": "B48-F1",
+      "node": "B32-F1-U06",
       "elapsed_min": 30.0
     }
   ],
   "burning_nodes": [
     {
-      "node": "B48-F2",
+      "node": "B15-F1-U02",
+      "elapsed_min": 2.1
+    },
+    {
+      "node": "B15-F1-U03",
+      "elapsed_min": 2.1
+    },
+    {
+      "node": "B15-F2",
+      "elapsed_min": 5.4
+    },
+    {
+      "node": "B26-F1-U01",
+      "elapsed_min": 22.6
+    },
+    {
+      "node": "B26-F1-U02",
+      "elapsed_min": 20.6
+    },
+    {
+      "node": "B26-F1-U03",
+      "elapsed_min": 20.6
+    },
+    {
+      "node": "B32-F1-U01",
+      "elapsed_min": 19.1
+    },
+    {
+      "node": "B32-F1-U02",
+      "elapsed_min": 21.1
+    },
+    {
+      "node": "B32-F1-U03",
+      "elapsed_min": 23.1
+    },
+    {
+      "node": "B32-F1-U04",
+      "elapsed_min": 25.1
+    },
+    {
+      "node": "B32-F1-U05",
+      "elapsed_min": 27.1
+    },
+    {
+      "node": "B32-F2",
       "elapsed_min": 16.0
     },
     {
-      "node": "B60-F1-U01",
-      "elapsed_min": 7.3
-    },
-    {
-      "node": "B60-F1-U02",
-      "elapsed_min": 7.3
-    },
-    {
-      "node": "B60-F1-U03",
-      "elapsed_min": 7.3
-    },
-    {
-      "node": "B60-F1-U04",
-      "elapsed_min": 7.3
-    },
-    {
-      "node": "B60-F1-U05",
-      "elapsed_min": 7.3
-    },
-    {
-      "node": "B60-F1-U06",
-      "elapsed_min": 7.3
-    },
-    {
-      "node": "B60-F1-U07",
-      "elapsed_min": 7.3
-    },
-    {
-      "node": "B60-F2-U01",
-      "elapsed_min": 9.5
-    },
-    {
-      "node": "B60-F2-U02",
-      "elapsed_min": 9.5
+      "node": "B32-F3",
+      "elapsed_min": 1.9
     }
   ],
   "weather": {
-    "wind_speed_ms": 6.0,
-    "wind_dir_deg": 270.0,
-    "rh_pct": 60.0
+    "wind_speed_ms": 10.0,
+    "wind_dir_deg": 135.0,
+    "rh_pct": 30.0
   },
   "pick": {
     "group": "하위",
     "rank": 5,
     "split": "test",
-    "sample_id": 29323,
+    "sample_id": 17963,
     "t0_s": 1800,
-    "weather_code": "M76",
-    "f1": 0.152,
-    "n_label_new_60min": 2,
-    "n_pred_new_60min": 31
+    "weather_code": "H43",
+    "f1": 0.585,
+    "n_label_new_60min": 27,
+    "n_pred_new_60min": 15
   }
 }

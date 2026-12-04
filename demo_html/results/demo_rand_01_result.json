@@ -1,6 +1,6 @@
 {
   "request_id": "demo_rand_01",
-  "generated_at": "2026-12-03 16:41:49",
+  "generated_at": "2026-12-04 18:41:03",
   "input": {
     "request_id": "demo_rand_01",
     "ignition_nodes": [
@@ -94,7 +94,7 @@
         "node_kind": "floor",
         "first_step": 2,
         "within_min": 10,
-        "eta_min": 6.8,
+        "eta_min": 6.5,
         "max_prob": 1.0
       },
       {
@@ -112,9 +112,9 @@
         "floor_id": "B19-F4",
         "building": "B19",
         "node_kind": "floor",
-        "first_step": 2,
-        "within_min": 10,
-        "eta_min": 9.8,
+        "first_step": 3,
+        "within_min": 15,
+        "eta_min": 10.0,
         "max_prob": 1.0
       },
       {
@@ -124,7 +124,7 @@
         "node_kind": "unit",
         "first_step": 5,
         "within_min": 25,
-        "eta_min": 23.9,
+        "eta_min": 24.2,
         "max_prob": 1.0
       }
     ],
@@ -168,7 +168,7 @@
         "node_kind": "unit",
         "first_step": 5,
         "within_min": 25,
-        "eta_min": 23.9,
+        "eta_min": 24.2,
         "max_prob": 1.0
       }
     ],
@@ -187,7 +187,7 @@
         "building": "B19",
         "within_min": 10,
         "first_node": "B19-F2",
-        "eta_min": 6.8,
+        "eta_min": 6.5,
         "n_units": 0
       },
       {
@@ -201,9 +201,9 @@
       {
         "floor_id": "B19-F4",
         "building": "B19",
-        "within_min": 10,
+        "within_min": 15,
         "first_node": "B19-F4",
-        "eta_min": 9.8,
+        "eta_min": 10.0,
         "n_units": 0
       }
     ],
@@ -213,7 +213,7 @@
   },
   "probs": {
     "B19-F1-U01": [
-      0.9905,
+      0.9951,
       1.0,
       1.0,
       1.0,
@@ -244,8 +244,8 @@
       0.0,
       0.0,
       0.0,
-      0.0002,
-      0.9202,
+      0.0,
+      0.8921,
       1.0,
       1.0,
       1.0,
@@ -255,7 +255,7 @@
       1.0
     ],
     "B19-F1-U04": [
-      0.991,
+      0.9949,
       1.0,
       1.0,
       1.0,
@@ -269,7 +269,7 @@
       1.0
     ],
     "B19-F1-U05": [
-      0.9784,
+      0.9879,
       1.0,
       1.0,
       1.0,
@@ -283,8 +283,8 @@
       1.0
     ],
     "B19-F2": [
-      0.0191,
-      0.9993,
+      0.019,
+      0.9999,
       1.0,
       1.0,
       1.0,
@@ -297,8 +297,8 @@
       1.0
     ],
     "B19-F3": [
-      0.0007,
-      0.9795,
+      0.0002,
+      0.9884,
       1.0,
       1.0,
       1.0,
@@ -312,7 +312,7 @@
     ],
     "B19-F4": [
       0.0,
-      0.6259,
+      0.4926,
       1.0,
       1.0,
       1.0,

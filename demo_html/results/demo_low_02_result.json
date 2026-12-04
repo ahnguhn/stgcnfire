@@ -1,6 +1,6 @@
 {
   "request_id": "demo_low_02",
-  "generated_at": "2026-12-03 16:41:48",
+  "generated_at": "2026-12-04 18:41:03",
   "input": {
     "request_id": "demo_low_02",
     "ignition_nodes": [
@@ -10,18 +10,18 @@
     "weather": {
       "wind_speed_ms": 6.0,
       "wind_dir_deg": 45.0,
-      "rh_pct": 30.0
+      "rh_pct": 90.0
     },
     "pick": {
       "group": "하위",
       "rank": 2,
       "split": "test",
-      "sample_id": 12480,
+      "sample_id": 12484,
       "t0_s": 0,
-      "weather_code": "M23",
+      "weather_code": "M29",
       "f1": 0.0,
-      "n_label_new_60min": 2,
-      "n_pred_new_60min": 0
+      "n_label_new_60min": 0,
+      "n_pred_new_60min": 1
     }
   },
   "model": {
@@ -51,26 +51,53 @@
     "weather": {
       "wind_speed_ms": 6.0,
       "wind_dir_deg": 45.0,
-      "rh_pct": 30.0
+      "rh_pct": 90.0
     },
     "weather_used": {
       "wind_speed_ms": 6.0,
       "wind_dir_deg": 45.0,
-      "rh_pct": 30.0,
+      "rh_pct": 90.0,
       "wind_speed_ms_input": 6.0,
       "wind_dir_deg_input": 45.0,
-      "rh_pct_input": 30.0
+      "rh_pct_input": 90.0
     },
     "threshold": 0.5,
-    "predicted_spread_nodes": [],
-    "n_spread_nodes": 0,
-    "n_spread_units": 0,
+    "predicted_spread_nodes": [
+      {
+        "node": "B45-F2-U01",
+        "floor_id": "B45-F2",
+        "building": "B45",
+        "node_kind": "unit",
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 57.7,
+        "max_prob": 0.9972
+      }
+    ],
+    "n_spread_nodes": 1,
+    "n_spread_units": 1,
     "interior_spread_same_floor": [],
     "n_interior_units_same_floor": 0,
-    "floor_summary": [],
-    "n_spread_floors": 0,
-    "building_summary": [],
-    "n_spread_buildings": 0
+    "floor_summary": [
+      {
+        "floor_id": "B45-F2",
+        "building": "B45",
+        "within_min": 60,
+        "first_node": "B45-F2-U01",
+        "eta_min": 57.7,
+        "n_units": 1
+      }
+    ],
+    "n_spread_floors": 1,
+    "building_summary": [
+      {
+        "building": "B45",
+        "within_min": 60,
+        "first_node": "B45-F2-U01",
+        "eta_min": 57.7
+      }
+    ],
+    "n_spread_buildings": 1
   },
   "probs": {
     "B24-F1": [
@@ -86,6 +113,34 @@
       1.0,
       1.0,
       1.0
+    ],
+    "B45-F2-U01": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0009,
+      0.9972
+    ],
+    "B45-F2-U02": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1576
     ]
   },
   "nodes": [
@@ -94,6 +149,18 @@
       "kind": "floor",
       "building": "B24",
       "floor_id": "B24-F1"
+    },
+    {
+      "id": "B45-F2-U01",
+      "kind": "unit",
+      "building": "B45",
+      "floor_id": "B45-F2"
+    },
+    {
+      "id": "B45-F2-U02",
+      "kind": "unit",
+      "building": "B45",
+      "floor_id": "B45-F2"
     }
   ]
 }

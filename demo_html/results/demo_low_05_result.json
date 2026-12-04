@@ -1,71 +1,83 @@
 {
   "request_id": "demo_low_05",
-  "generated_at": "2026-12-03 16:41:49",
+  "generated_at": "2026-12-04 18:41:03",
   "input": {
     "request_id": "demo_low_05",
     "ignition_nodes": [
       {
-        "node": "B48-F1",
+        "node": "B32-F1-U06",
         "elapsed_min": 30.0
       }
     ],
     "burning_nodes": [
       {
-        "node": "B48-F2",
+        "node": "B15-F1-U02",
+        "elapsed_min": 2.1
+      },
+      {
+        "node": "B15-F1-U03",
+        "elapsed_min": 2.1
+      },
+      {
+        "node": "B15-F2",
+        "elapsed_min": 5.4
+      },
+      {
+        "node": "B26-F1-U01",
+        "elapsed_min": 22.6
+      },
+      {
+        "node": "B26-F1-U02",
+        "elapsed_min": 20.6
+      },
+      {
+        "node": "B26-F1-U03",
+        "elapsed_min": 20.6
+      },
+      {
+        "node": "B32-F1-U01",
+        "elapsed_min": 19.1
+      },
+      {
+        "node": "B32-F1-U02",
+        "elapsed_min": 21.1
+      },
+      {
+        "node": "B32-F1-U03",
+        "elapsed_min": 23.1
+      },
+      {
+        "node": "B32-F1-U04",
+        "elapsed_min": 25.1
+      },
+      {
+        "node": "B32-F1-U05",
+        "elapsed_min": 27.1
+      },
+      {
+        "node": "B32-F2",
         "elapsed_min": 16.0
       },
       {
-        "node": "B60-F1-U01",
-        "elapsed_min": 7.3
-      },
-      {
-        "node": "B60-F1-U02",
-        "elapsed_min": 7.3
-      },
-      {
-        "node": "B60-F1-U03",
-        "elapsed_min": 7.3
-      },
-      {
-        "node": "B60-F1-U04",
-        "elapsed_min": 7.3
-      },
-      {
-        "node": "B60-F1-U05",
-        "elapsed_min": 7.3
-      },
-      {
-        "node": "B60-F1-U06",
-        "elapsed_min": 7.3
-      },
-      {
-        "node": "B60-F1-U07",
-        "elapsed_min": 7.3
-      },
-      {
-        "node": "B60-F2-U01",
-        "elapsed_min": 9.5
-      },
-      {
-        "node": "B60-F2-U02",
-        "elapsed_min": 9.5
+        "node": "B32-F3",
+        "elapsed_min": 1.9
       }
     ],
     "weather": {
-      "wind_speed_ms": 6.0,
-      "wind_dir_deg": 270.0,
-      "rh_pct": 60.0
+      "wind_speed_ms": 10.0,
+      "wind_dir_deg": 135.0,
+      "rh_pct": 30.0
     },
     "pick": {
       "group": "하위",
       "rank": 5,
       "split": "test",
-      "sample_id": 29323,
+      "sample_id": 17963,
       "t0_s": 1800,
-      "weather_code": "M76",
-      "f1": 0.152,
-      "n_label_new_60min": 2,
-      "n_pred_new_60min": 31
+      "weather_code": "H43",
+      "f1": 0.585,
+      "n_label_new_60min": 27,
+      "n_pred_new_60min": 15
     }
   },
   "model": {
@@ -83,860 +95,442 @@
     "request_id": "demo_low_05",
     "ignition_nodes": [
       {
-        "node": "B48-F1",
+        "node": "B32-F1-U06",
         "elapsed_min": 30.0
       }
     ],
     "ignition_resolved": [
-      "B48-F1"
+      "B32-F1-U06"
     ],
     "burning_nodes_resolved": [
-      "B48-F2",
-      "B60-F1-U01",
-      "B60-F1-U02",
-      "B60-F1-U03",
-      "B60-F1-U04",
-      "B60-F1-U05",
-      "B60-F1-U06",
-      "B60-F1-U07",
-      "B60-F2-U01",
-      "B60-F2-U02"
+      "B15-F1-U02",
+      "B15-F1-U03",
+      "B15-F2",
+      "B26-F1-U01",
+      "B26-F1-U02",
+      "B26-F1-U03",
+      "B32-F1-U01",
+      "B32-F1-U02",
+      "B32-F1-U03",
+      "B32-F1-U04",
+      "B32-F1-U05",
+      "B32-F2",
+      "B32-F3"
     ],
-    "n_burning_t0": 11,
+    "n_burning_t0": 14,
     "burning_elapsed_min": {
-      "B48-F1": 30.0,
-      "B48-F2": 16.0,
-      "B60-F1-U01": 7.3,
-      "B60-F1-U02": 7.3,
-      "B60-F1-U03": 7.3,
-      "B60-F1-U04": 7.3,
-      "B60-F1-U05": 7.3,
-      "B60-F1-U06": 7.3,
-      "B60-F1-U07": 7.3,
-      "B60-F2-U01": 9.5,
-      "B60-F2-U02": 9.5
+      "B32-F1-U06": 30.0,
+      "B15-F1-U02": 2.1,
+      "B15-F1-U03": 2.1,
+      "B15-F2": 5.4,
+      "B26-F1-U01": 22.6,
+      "B26-F1-U02": 20.6,
+      "B26-F1-U03": 20.6,
+      "B32-F1-U01": 19.1,
+      "B32-F1-U02": 21.1,
+      "B32-F1-U03": 23.1,
+      "B32-F1-U04": 25.1,
+      "B32-F1-U05": 27.1,
+      "B32-F2": 16.0,
+      "B32-F3": 1.9
     },
     "elapsed_used": true,
     "eta_basis": "arrival",
     "weather": {
-      "wind_speed_ms": 6.0,
-      "wind_dir_deg": 270.0,
-      "rh_pct": 60.0
+      "wind_speed_ms": 10.0,
+      "wind_dir_deg": 135.0,
+      "rh_pct": 30.0
     },
     "weather_used": {
-      "wind_speed_ms": 6.0,
-      "wind_dir_deg": 270.0,
-      "rh_pct": 60.0,
-      "wind_speed_ms_input": 6.0,
-      "wind_dir_deg_input": 270.0,
-      "rh_pct_input": 60.0
+      "wind_speed_ms": 10.0,
+      "wind_dir_deg": 135.0,
+      "rh_pct": 30.0,
+      "wind_speed_ms_input": 10.0,
+      "wind_dir_deg_input": 135.0,
+      "rh_pct_input": 30.0
     },
     "threshold": 0.5,
     "predicted_spread_nodes": [
       {
-        "node": "B36-F1",
-        "floor_id": "B36-F1",
-        "building": "B36",
+        "node": "B15-F1-U01",
+        "floor_id": "B15-F1",
+        "building": "B15",
+        "node_kind": "unit",
+        "first_step": 1,
+        "within_min": 5,
+        "eta_min": 0.8,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B15-F3",
+        "floor_id": "B15-F3",
+        "building": "B15",
         "node_kind": "floor",
+        "first_step": 2,
+        "within_min": 10,
+        "eta_min": 7.9,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B32-F4",
+        "floor_id": "B32-F4",
+        "building": "B32",
+        "node_kind": "floor",
+        "first_step": 3,
+        "within_min": 15,
+        "eta_min": 12.2,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B52-F1-U01",
+        "floor_id": "B52-F1",
+        "building": "B52",
+        "node_kind": "unit",
+        "first_step": 4,
+        "within_min": 20,
+        "eta_min": 17.5,
+        "max_prob": 1.0
+      },
+      {
+        "node": "B52-F1-U02",
+        "floor_id": "B52-F1",
+        "building": "B52",
+        "node_kind": "unit",
         "first_step": 5,
         "within_min": 25,
-        "eta_min": 21.1,
+        "eta_min": 20.5,
         "max_prob": 1.0
       },
       {
-        "node": "B50-F1",
-        "floor_id": "B50-F1",
-        "building": "B50",
-        "node_kind": "floor",
-        "first_step": 5,
-        "within_min": 25,
-        "eta_min": 24.5,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B31-F1",
-        "floor_id": "B31-F1",
-        "building": "B31",
-        "node_kind": "floor",
-        "first_step": 6,
-        "within_min": 30,
-        "eta_min": 28.2,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B31-F2",
-        "floor_id": "B31-F2",
-        "building": "B31",
-        "node_kind": "floor",
-        "first_step": 6,
-        "within_min": 30,
-        "eta_min": 28.5,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B64-F2-U01",
-        "floor_id": "B64-F2",
-        "building": "B64",
-        "node_kind": "unit",
-        "first_step": 6,
-        "within_min": 30,
-        "eta_min": 28.8,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B64-F2-U02",
-        "floor_id": "B64-F2",
-        "building": "B64",
-        "node_kind": "unit",
-        "first_step": 6,
-        "within_min": 30,
-        "eta_min": 28.8,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B64-F1-U01",
-        "floor_id": "B64-F1",
-        "building": "B64",
-        "node_kind": "unit",
-        "first_step": 6,
-        "within_min": 30,
-        "eta_min": 29.1,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B64-F1-U02",
-        "floor_id": "B64-F1",
-        "building": "B64",
-        "node_kind": "unit",
-        "first_step": 6,
-        "within_min": 30,
-        "eta_min": 29.1,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B64-F1-U03",
-        "floor_id": "B64-F1",
-        "building": "B64",
-        "node_kind": "unit",
-        "first_step": 6,
-        "within_min": 30,
-        "eta_min": 29.1,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B64-F1-U04",
-        "floor_id": "B64-F1",
-        "building": "B64",
-        "node_kind": "unit",
-        "first_step": 6,
-        "within_min": 30,
-        "eta_min": 29.1,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B64-F1-U05",
-        "floor_id": "B64-F1",
-        "building": "B64",
-        "node_kind": "unit",
-        "first_step": 6,
-        "within_min": 30,
-        "eta_min": 29.1,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B36-F2",
-        "floor_id": "B36-F2",
-        "building": "B36",
+        "node": "B52-F2",
+        "floor_id": "B52-F2",
+        "building": "B52",
         "node_kind": "floor",
         "first_step": 7,
         "within_min": 35,
-        "eta_min": 31.9,
+        "eta_min": 31.6,
         "max_prob": 1.0
       },
       {
-        "node": "B08-F1-U01",
-        "floor_id": "B08-F1",
-        "building": "B08",
-        "node_kind": "unit",
-        "first_step": 7,
-        "within_min": 35,
-        "eta_min": 32.3,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B08-F1-U02",
-        "floor_id": "B08-F1",
-        "building": "B08",
-        "node_kind": "unit",
-        "first_step": 7,
-        "within_min": 35,
-        "eta_min": 32.3,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B08-F2",
-        "floor_id": "B08-F2",
-        "building": "B08",
-        "node_kind": "floor",
-        "first_step": 7,
-        "within_min": 35,
-        "eta_min": 32.3,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B31-F3",
-        "floor_id": "B31-F3",
-        "building": "B31",
-        "node_kind": "floor",
-        "first_step": 7,
-        "within_min": 35,
-        "eta_min": 33.4,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B08-F3",
-        "floor_id": "B08-F3",
-        "building": "B08",
-        "node_kind": "floor",
-        "first_step": 7,
-        "within_min": 35,
-        "eta_min": 34.5,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B09-F1",
-        "floor_id": "B09-F1",
-        "building": "B09",
-        "node_kind": "floor",
-        "first_step": 8,
-        "within_min": 40,
-        "eta_min": 36.2,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B09-F2",
-        "floor_id": "B09-F2",
-        "building": "B09",
-        "node_kind": "floor",
-        "first_step": 8,
-        "within_min": 40,
-        "eta_min": 36.2,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B09-F3",
-        "floor_id": "B09-F3",
-        "building": "B09",
-        "node_kind": "floor",
-        "first_step": 8,
-        "within_min": 40,
-        "eta_min": 36.7,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B08-F4",
-        "floor_id": "B08-F4",
-        "building": "B08",
-        "node_kind": "floor",
-        "first_step": 8,
-        "within_min": 40,
-        "eta_min": 37.5,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B02-F1-U01",
-        "floor_id": "B02-F1",
-        "building": "B02",
+        "node": "B12-F1-U03",
+        "floor_id": "B12-F1",
+        "building": "B12",
         "node_kind": "unit",
         "first_step": 8,
         "within_min": 40,
-        "eta_min": 38.9,
+        "eta_min": 36.1,
         "max_prob": 1.0
       },
       {
-        "node": "B02-F1-U02",
-        "floor_id": "B02-F1",
-        "building": "B02",
+        "node": "B12-F1-U02",
+        "floor_id": "B12-F1",
+        "building": "B12",
         "node_kind": "unit",
         "first_step": 8,
         "within_min": 40,
-        "eta_min": 38.9,
+        "eta_min": 38.1,
         "max_prob": 1.0
       },
       {
-        "node": "B09-F4",
-        "floor_id": "B09-F4",
-        "building": "B09",
-        "node_kind": "floor",
+        "node": "B12-F1-U04",
+        "floor_id": "B12-F1",
+        "building": "B12",
+        "node_kind": "unit",
         "first_step": 8,
         "within_min": 40,
-        "eta_min": 38.9,
+        "eta_min": 38.1,
         "max_prob": 1.0
       },
       {
-        "node": "B64-F3",
-        "floor_id": "B64-F3",
-        "building": "B64",
-        "node_kind": "floor",
-        "first_step": 9,
-        "within_min": 45,
-        "eta_min": 40.2,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B10-F1-U01",
-        "floor_id": "B10-F1",
-        "building": "B10",
+        "node": "B12-F1-U01",
+        "floor_id": "B12-F1",
+        "building": "B12",
         "node_kind": "unit",
         "first_step": 9,
         "within_min": 45,
-        "eta_min": 41.3,
+        "eta_min": 40.1,
         "max_prob": 1.0
       },
       {
-        "node": "B10-F1-U02",
-        "floor_id": "B10-F1",
-        "building": "B10",
-        "node_kind": "unit",
-        "first_step": 9,
-        "within_min": 45,
-        "eta_min": 41.3,
-        "max_prob": 1.0
-      },
-      {
-        "node": "B16-F2",
-        "floor_id": "B16-F2",
-        "building": "B16",
+        "node": "B52-F3",
+        "floor_id": "B52-F3",
+        "building": "B52",
         "node_kind": "floor",
-        "first_step": 11,
-        "within_min": 55,
-        "eta_min": 50.6,
+        "first_step": 10,
+        "within_min": 50,
+        "eta_min": 45.7,
         "max_prob": 1.0
       },
       {
-        "node": "B28-F2",
-        "floor_id": "B28-F2",
-        "building": "B28",
+        "node": "B12-F2",
+        "floor_id": "B12-F2",
+        "building": "B12",
         "node_kind": "floor",
-        "first_step": 11,
-        "within_min": 55,
-        "eta_min": 51.0,
+        "first_step": 10,
+        "within_min": 50,
+        "eta_min": 47.7,
         "max_prob": 1.0
       },
       {
-        "node": "B16-F1-U01",
-        "floor_id": "B16-F1",
-        "building": "B16",
-        "node_kind": "unit",
+        "node": "B14-F1",
+        "floor_id": "B14-F1",
+        "building": "B14",
+        "node_kind": "floor",
         "first_step": 12,
         "within_min": 60,
-        "eta_min": 56.2,
-        "max_prob": 0.9998
+        "eta_min": 57.8,
+        "max_prob": 0.9965
       },
       {
-        "node": "B16-F1-U02",
-        "floor_id": "B16-F1",
-        "building": "B16",
-        "node_kind": "unit",
+        "node": "B14-F2",
+        "floor_id": "B14-F2",
+        "building": "B14",
+        "node_kind": "floor",
         "first_step": 12,
         "within_min": 60,
-        "eta_min": 56.2,
-        "max_prob": 0.9998
+        "eta_min": 59.5,
+        "max_prob": 0.7656
+      },
+      {
+        "node": "B52-F4",
+        "floor_id": "B52-F4",
+        "building": "B52",
+        "node_kind": "floor",
+        "first_step": 12,
+        "within_min": 60,
+        "eta_min": 59.9,
+        "max_prob": 0.5938
       }
     ],
-    "n_spread_nodes": 31,
-    "n_spread_units": 15,
+    "n_spread_nodes": 15,
+    "n_spread_units": 7,
     "interior_spread_same_floor": [],
     "n_interior_units_same_floor": 0,
     "floor_summary": [
       {
-        "floor_id": "B36-F1",
-        "building": "B36",
-        "within_min": 25,
-        "first_node": "B36-F1",
-        "eta_min": 21.1,
+        "floor_id": "B15-F1",
+        "building": "B15",
+        "within_min": 5,
+        "first_node": "B15-F1-U01",
+        "eta_min": 0.8,
+        "n_units": 1
+      },
+      {
+        "floor_id": "B15-F3",
+        "building": "B15",
+        "within_min": 10,
+        "first_node": "B15-F3",
+        "eta_min": 7.9,
         "n_units": 0
       },
       {
-        "floor_id": "B50-F1",
-        "building": "B50",
-        "within_min": 25,
-        "first_node": "B50-F1",
-        "eta_min": 24.5,
+        "floor_id": "B32-F4",
+        "building": "B32",
+        "within_min": 15,
+        "first_node": "B32-F4",
+        "eta_min": 12.2,
         "n_units": 0
       },
       {
-        "floor_id": "B31-F1",
-        "building": "B31",
-        "within_min": 30,
-        "first_node": "B31-F1",
-        "eta_min": 28.2,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B31-F2",
-        "building": "B31",
-        "within_min": 30,
-        "first_node": "B31-F2",
-        "eta_min": 28.5,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B64-F2",
-        "building": "B64",
-        "within_min": 30,
-        "first_node": "B64-F2-U01",
-        "eta_min": 28.8,
+        "floor_id": "B52-F1",
+        "building": "B52",
+        "within_min": 20,
+        "first_node": "B52-F1-U01",
+        "eta_min": 17.5,
         "n_units": 2
       },
       {
-        "floor_id": "B64-F1",
-        "building": "B64",
-        "within_min": 30,
-        "first_node": "B64-F1-U01",
-        "eta_min": 29.1,
-        "n_units": 5
-      },
-      {
-        "floor_id": "B36-F2",
-        "building": "B36",
+        "floor_id": "B52-F2",
+        "building": "B52",
         "within_min": 35,
-        "first_node": "B36-F2",
-        "eta_min": 31.9,
+        "first_node": "B52-F2",
+        "eta_min": 31.6,
         "n_units": 0
       },
       {
-        "floor_id": "B08-F1",
-        "building": "B08",
-        "within_min": 35,
-        "first_node": "B08-F1-U01",
-        "eta_min": 32.3,
-        "n_units": 2
-      },
-      {
-        "floor_id": "B08-F2",
-        "building": "B08",
-        "within_min": 35,
-        "first_node": "B08-F2",
-        "eta_min": 32.3,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B31-F3",
-        "building": "B31",
-        "within_min": 35,
-        "first_node": "B31-F3",
-        "eta_min": 33.4,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B08-F3",
-        "building": "B08",
-        "within_min": 35,
-        "first_node": "B08-F3",
-        "eta_min": 34.5,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B09-F1",
-        "building": "B09",
+        "floor_id": "B12-F1",
+        "building": "B12",
         "within_min": 40,
-        "first_node": "B09-F1",
-        "eta_min": 36.2,
+        "first_node": "B12-F1-U03",
+        "eta_min": 36.1,
+        "n_units": 4
+      },
+      {
+        "floor_id": "B52-F3",
+        "building": "B52",
+        "within_min": 50,
+        "first_node": "B52-F3",
+        "eta_min": 45.7,
         "n_units": 0
       },
       {
-        "floor_id": "B09-F2",
-        "building": "B09",
-        "within_min": 40,
-        "first_node": "B09-F2",
-        "eta_min": 36.2,
+        "floor_id": "B12-F2",
+        "building": "B12",
+        "within_min": 50,
+        "first_node": "B12-F2",
+        "eta_min": 47.7,
         "n_units": 0
       },
       {
-        "floor_id": "B09-F3",
-        "building": "B09",
-        "within_min": 40,
-        "first_node": "B09-F3",
-        "eta_min": 36.7,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B08-F4",
-        "building": "B08",
-        "within_min": 40,
-        "first_node": "B08-F4",
-        "eta_min": 37.5,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B02-F1",
-        "building": "B02",
-        "within_min": 40,
-        "first_node": "B02-F1-U01",
-        "eta_min": 38.9,
-        "n_units": 2
-      },
-      {
-        "floor_id": "B09-F4",
-        "building": "B09",
-        "within_min": 40,
-        "first_node": "B09-F4",
-        "eta_min": 38.9,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B64-F3",
-        "building": "B64",
-        "within_min": 45,
-        "first_node": "B64-F3",
-        "eta_min": 40.2,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B10-F1",
-        "building": "B10",
-        "within_min": 45,
-        "first_node": "B10-F1-U01",
-        "eta_min": 41.3,
-        "n_units": 2
-      },
-      {
-        "floor_id": "B16-F2",
-        "building": "B16",
-        "within_min": 55,
-        "first_node": "B16-F2",
-        "eta_min": 50.6,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B28-F2",
-        "building": "B28",
-        "within_min": 55,
-        "first_node": "B28-F2",
-        "eta_min": 51.0,
-        "n_units": 0
-      },
-      {
-        "floor_id": "B16-F1",
-        "building": "B16",
+        "floor_id": "B14-F1",
+        "building": "B14",
         "within_min": 60,
-        "first_node": "B16-F1-U01",
-        "eta_min": 56.2,
-        "n_units": 2
+        "first_node": "B14-F1",
+        "eta_min": 57.8,
+        "n_units": 0
+      },
+      {
+        "floor_id": "B14-F2",
+        "building": "B14",
+        "within_min": 60,
+        "first_node": "B14-F2",
+        "eta_min": 59.5,
+        "n_units": 0
+      },
+      {
+        "floor_id": "B52-F4",
+        "building": "B52",
+        "within_min": 60,
+        "first_node": "B52-F4",
+        "eta_min": 59.9,
+        "n_units": 0
       }
     ],
-    "n_spread_floors": 22,
+    "n_spread_floors": 11,
     "building_summary": [
       {
-        "building": "B36",
-        "within_min": 25,
-        "first_node": "B36-F1",
-        "eta_min": 21.1
+        "building": "B15",
+        "within_min": 5,
+        "first_node": "B15-F1-U01",
+        "eta_min": 0.8
       },
       {
-        "building": "B50",
-        "within_min": 25,
-        "first_node": "B50-F1",
-        "eta_min": 24.5
+        "building": "B52",
+        "within_min": 20,
+        "first_node": "B52-F1-U01",
+        "eta_min": 17.5
       },
       {
-        "building": "B31",
-        "within_min": 30,
-        "first_node": "B31-F1",
-        "eta_min": 28.2
-      },
-      {
-        "building": "B64",
-        "within_min": 30,
-        "first_node": "B64-F2-U01",
-        "eta_min": 28.8
-      },
-      {
-        "building": "B08",
-        "within_min": 35,
-        "first_node": "B08-F1-U01",
-        "eta_min": 32.3
-      },
-      {
-        "building": "B09",
+        "building": "B12",
         "within_min": 40,
-        "first_node": "B09-F1",
-        "eta_min": 36.2
+        "first_node": "B12-F1-U03",
+        "eta_min": 36.1
       },
       {
-        "building": "B02",
-        "within_min": 40,
-        "first_node": "B02-F1-U01",
-        "eta_min": 38.9
-      },
-      {
-        "building": "B10",
-        "within_min": 45,
-        "first_node": "B10-F1-U01",
-        "eta_min": 41.3
-      },
-      {
-        "building": "B16",
-        "within_min": 55,
-        "first_node": "B16-F2",
-        "eta_min": 50.6
-      },
-      {
-        "building": "B28",
-        "within_min": 55,
-        "first_node": "B28-F2",
-        "eta_min": 51.0
+        "building": "B14",
+        "within_min": 60,
+        "first_node": "B14-F1",
+        "eta_min": 57.8
       }
     ],
-    "n_spread_buildings": 10
+    "n_spread_buildings": 4
   },
   "probs": {
-    "B02-F1-U01": [
+    "B12-F1-U01": [
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
-      0.0002,
-      0.9223,
+      0.0,
+      0.4231,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "B02-F1-U02": [
+    "B12-F1-U02": [
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
-      0.0002,
-      0.9223,
+      0.0003,
+      0.9919,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "B08-F1-U01": [
+    "B12-F1-U03": [
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
-      0.0064,
-      0.9978,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B08-F1-U02": [
       0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0064,
-      0.9978,
+      0.0506,
       1.0,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "B08-F2": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0055,
-      0.9974,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B08-F3": [
+    "B12-F1-U04": [
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
-      0.7534,
-      1.0,
+      0.0003,
+      0.9919,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "B08-F4": [
+    "B12-F2": [
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
-      0.004,
-      0.9965,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B09-F1": [
       0.0,
       0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0588,
-      0.9998,
-      1.0,
-      1.0,
+      0.0009,
+      0.997,
       1.0,
       1.0
     ],
-    "B09-F2": [
+    "B14-F1": [
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
-      0.0664,
-      0.9998,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B09-F3": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.021,
-      0.9993,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B09-F4": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0002,
-      0.9222,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B10-F1-U01": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0558,
-      0.9998,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B10-F1-U02": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0558,
-      0.9998,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B16-F1-U01": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0702,
-      0.9998
-    ],
-    "B16-F1-U02": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0702,
-      0.9998
-    ],
-    "B16-F2": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.1948,
-      0.9999,
-      1.0
-    ],
-    "B28-F2": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0878,
-      0.9999,
-      1.0
-    ],
-    "B31-F1": [
       0.0,
       0.0,
       0.0,
       0.0,
       0.0007,
-      0.9812,
+      0.9965
+    ],
+    "B14-F2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.7656
+    ],
+    "B15-F1-U01": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
       1.0,
       1.0,
       1.0,
@@ -944,13 +538,13 @@
       1.0,
       1.0
     ],
-    "B31-F2": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0004,
-      0.9658,
+    "B15-F1-U02": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
       1.0,
       1.0,
       1.0,
@@ -958,315 +552,273 @@
       1.0,
       1.0
     ],
-    "B31-F3": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
+    "B15-F1-U03": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B15-F2": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B15-F3": [
       0.0005,
-      0.9745,
+      0.995,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
       1.0,
       1.0,
       1.0,
       1.0,
       1.0
     ],
-    "B36-F1": [
+    "B26-F1-U01": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B26-F1-U02": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B26-F1-U03": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B32-F1-U01": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B32-F1-U02": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B32-F1-U03": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B32-F1-U04": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B32-F1-U05": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B32-F1-U06": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B32-F2": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B32-F3": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B32-F4": [
+      0.0,
+      0.0034,
+      0.9992,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B52-F1-U01": [
+      0.0,
+      0.0,
+      0.0015,
+      0.9983,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B52-F1-U02": [
       0.0,
       0.0,
       0.0,
-      0.0725,
+      0.2323,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "B52-F2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0147,
       0.9998,
       1.0,
       1.0,
       1.0,
       1.0,
+      1.0
+    ],
+    "B52-F3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1287,
       1.0,
       1.0,
       1.0
     ],
-    "B36-F2": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0132,
-      0.9989,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B48-F1": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B48-F2": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B50-F1": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.7436,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B60-F1-U01": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B60-F1-U02": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B60-F1-U03": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B60-F1-U04": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B60-F1-U05": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B60-F1-U06": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B60-F1-U07": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B60-F2-U01": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B60-F2-U02": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B64-F1-U01": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0001,
-      0.8783,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B64-F1-U02": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0001,
-      0.8783,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B64-F1-U03": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0001,
-      0.8783,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B64-F1-U04": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0001,
-      0.8783,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B64-F1-U05": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0001,
-      0.8783,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B64-F2-U01": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0002,
-      0.9372,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B64-F2-U02": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0002,
-      0.9372,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-    ],
-    "B64-F3": [
+    "B52-F4": [
       0.0,
       0.0,
       0.0,
@@ -1274,265 +826,187 @@
       0.0,
       0.0,
       0.0,
-      0.4001,
-      1.0,
-      1.0,
-      1.0,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5938
     ]
   },
   "nodes": [
     {
-      "id": "B02-F1-U01",
+      "id": "B12-F1-U01",
       "kind": "unit",
-      "building": "B02",
-      "floor_id": "B02-F1"
+      "building": "B12",
+      "floor_id": "B12-F1"
     },
     {
-      "id": "B02-F1-U02",
+      "id": "B12-F1-U02",
       "kind": "unit",
-      "building": "B02",
-      "floor_id": "B02-F1"
+      "building": "B12",
+      "floor_id": "B12-F1"
     },
     {
-      "id": "B08-F1-U01",
+      "id": "B12-F1-U03",
       "kind": "unit",
-      "building": "B08",
-      "floor_id": "B08-F1"
+      "building": "B12",
+      "floor_id": "B12-F1"
     },
     {
-      "id": "B08-F1-U02",
+      "id": "B12-F1-U04",
       "kind": "unit",
-      "building": "B08",
-      "floor_id": "B08-F1"
+      "building": "B12",
+      "floor_id": "B12-F1"
     },
     {
-      "id": "B08-F2",
+      "id": "B12-F2",
       "kind": "floor",
-      "building": "B08",
-      "floor_id": "B08-F2"
+      "building": "B12",
+      "floor_id": "B12-F2"
     },
     {
-      "id": "B08-F3",
+      "id": "B14-F1",
       "kind": "floor",
-      "building": "B08",
-      "floor_id": "B08-F3"
+      "building": "B14",
+      "floor_id": "B14-F1"
     },
     {
-      "id": "B08-F4",
+      "id": "B14-F2",
       "kind": "floor",
-      "building": "B08",
-      "floor_id": "B08-F4"
+      "building": "B14",
+      "floor_id": "B14-F2"
     },
     {
-      "id": "B09-F1",
+      "id": "B15-F1-U01",
+      "kind": "unit",
+      "building": "B15",
+      "floor_id": "B15-F1"
+    },
+    {
+      "id": "B15-F1-U02",
+      "kind": "unit",
+      "building": "B15",
+      "floor_id": "B15-F1"
+    },
+    {
+      "id": "B15-F1-U03",
+      "kind": "unit",
+      "building": "B15",
+      "floor_id": "B15-F1"
+    },
+    {
+      "id": "B15-F2",
       "kind": "floor",
-      "building": "B09",
-      "floor_id": "B09-F1"
+      "building": "B15",
+      "floor_id": "B15-F2"
     },
     {
-      "id": "B09-F2",
+      "id": "B15-F3",
       "kind": "floor",
-      "building": "B09",
-      "floor_id": "B09-F2"
+      "building": "B15",
+      "floor_id": "B15-F3"
     },
     {
-      "id": "B09-F3",
+      "id": "B26-F1-U01",
+      "kind": "unit",
+      "building": "B26",
+      "floor_id": "B26-F1"
+    },
+    {
+      "id": "B26-F1-U02",
+      "kind": "unit",
+      "building": "B26",
+      "floor_id": "B26-F1"
+    },
+    {
+      "id": "B26-F1-U03",
+      "kind": "unit",
+      "building": "B26",
+      "floor_id": "B26-F1"
+    },
+    {
+      "id": "B32-F1-U01",
+      "kind": "unit",
+      "building": "B32",
+      "floor_id": "B32-F1"
+    },
+    {
+      "id": "B32-F1-U02",
+      "kind": "unit",
+      "building": "B32",
+      "floor_id": "B32-F1"
+    },
+    {
+      "id": "B32-F1-U03",
+      "kind": "unit",
+      "building": "B32",
+      "floor_id": "B32-F1"
+    },
+    {
+      "id": "B32-F1-U04",
+      "kind": "unit",
+      "building": "B32",
+      "floor_id": "B32-F1"
+    },
+    {
+      "id": "B32-F1-U05",
+      "kind": "unit",
+      "building": "B32",
+      "floor_id": "B32-F1"
+    },
+    {
+      "id": "B32-F1-U06",
+      "kind": "unit",
+      "building": "B32",
+      "floor_id": "B32-F1"
+    },
+    {
+      "id": "B32-F2",
       "kind": "floor",
-      "building": "B09",
-      "floor_id": "B09-F3"
+      "building": "B32",
+      "floor_id": "B32-F2"
     },
     {
-      "id": "B09-F4",
+      "id": "B32-F3",
       "kind": "floor",
-      "building": "B09",
-      "floor_id": "B09-F4"
+      "building": "B32",
+      "floor_id": "B32-F3"
     },
     {
-      "id": "B10-F1-U01",
-      "kind": "unit",
-      "building": "B10",
-      "floor_id": "B10-F1"
-    },
-    {
-      "id": "B10-F1-U02",
-      "kind": "unit",
-      "building": "B10",
-      "floor_id": "B10-F1"
-    },
-    {
-      "id": "B16-F1-U01",
-      "kind": "unit",
-      "building": "B16",
-      "floor_id": "B16-F1"
-    },
-    {
-      "id": "B16-F1-U02",
-      "kind": "unit",
-      "building": "B16",
-      "floor_id": "B16-F1"
-    },
-    {
-      "id": "B16-F2",
+      "id": "B32-F4",
       "kind": "floor",
-      "building": "B16",
-      "floor_id": "B16-F2"
+      "building": "B32",
+      "floor_id": "B32-F4"
     },
     {
-      "id": "B28-F2",
+      "id": "B52-F1-U01",
+      "kind": "unit",
+      "building": "B52",
+      "floor_id": "B52-F1"
+    },
+    {
+      "id": "B52-F1-U02",
+      "kind": "unit",
+      "building": "B52",
+      "floor_id": "B52-F1"
+    },
+    {
+      "id": "B52-F2",
       "kind": "floor",
-      "building": "B28",
-      "floor_id": "B28-F2"
+      "building": "B52",
+      "floor_id": "B52-F2"
     },
     {
-      "id": "B31-F1",
+      "id": "B52-F3",
       "kind": "floor",
-      "building": "B31",
-      "floor_id": "B31-F1"
+      "building": "B52",
+      "floor_id": "B52-F3"
     },
     {
-      "id": "B31-F2",
+      "id": "B52-F4",
       "kind": "floor",
-      "building": "B31",
-      "floor_id": "B31-F2"
-    },
-    {
-      "id": "B31-F3",
-      "kind": "floor",
-      "building": "B31",
-      "floor_id": "B31-F3"
-    },
-    {
-      "id": "B36-F1",
-      "kind": "floor",
-      "building": "B36",
-      "floor_id": "B36-F1"
-    },
-    {
-      "id": "B36-F2",
-      "kind": "floor",
-      "building": "B36",
-      "floor_id": "B36-F2"
-    },
-    {
-      "id": "B48-F1",
-      "kind": "floor",
-      "building": "B48",
-      "floor_id": "B48-F1"
-    },
-    {
-      "id": "B48-F2",
-      "kind": "floor",
-      "building": "B48",
-      "floor_id": "B48-F2"
-    },
-    {
-      "id": "B50-F1",
-      "kind": "floor",
-      "building": "B50",
-      "floor_id": "B50-F1"
-    },
-    {
-      "id": "B60-F1-U01",
-      "kind": "unit",
-      "building": "B60",
-      "floor_id": "B60-F1"
-    },
-    {
-      "id": "B60-F1-U02",
-      "kind": "unit",
-      "building": "B60",
-      "floor_id": "B60-F1"
-    },
-    {
-      "id": "B60-F1-U03",
-      "kind": "unit",
-      "building": "B60",
-      "floor_id": "B60-F1"
-    },
-    {
-      "id": "B60-F1-U04",
-      "kind": "unit",
-      "building": "B60",
-      "floor_id": "B60-F1"
-    },
-    {
-      "id": "B60-F1-U05",
-      "kind": "unit",
-      "building": "B60",
-      "floor_id": "B60-F1"
-    },
-    {
-      "id": "B60-F1-U06",
-      "kind": "unit",
-      "building": "B60",
-      "floor_id": "B60-F1"
-    },
-    {
-      "id": "B60-F1-U07",
-      "kind": "unit",
-      "building": "B60",
-      "floor_id": "B60-F1"
-    },
-    {
-      "id": "B60-F2-U01",
-      "kind": "unit",
-      "building": "B60",
-      "floor_id": "B60-F2"
-    },
-    {
-      "id": "B60-F2-U02",
-      "kind": "unit",
-      "building": "B60",
-      "floor_id": "B60-F2"
-    },
-    {
-      "id": "B64-F1-U01",
-      "kind": "unit",
-      "building": "B64",
-      "floor_id": "B64-F1"
-    },
-    {
-      "id": "B64-F1-U02",
-      "kind": "unit",
-      "building": "B64",
-      "floor_id": "B64-F1"
-    },
-    {
-      "id": "B64-F1-U03",
-      "kind": "unit",
-      "building": "B64",
-      "floor_id": "B64-F1"
-    },
-    {
-      "id": "B64-F1-U04",
-      "kind": "unit",
-      "building": "B64",
-      "floor_id": "B64-F1"
-    },
-    {
-      "id": "B64-F1-U05",
-      "kind": "unit",
-      "building": "B64",
-      "floor_id": "B64-F1"
-    },
-    {
-      "id": "B64-F2-U01",
-      "kind": "unit",
-      "building": "B64",
-      "floor_id": "B64-F2"
-    },
-    {
-      "id": "B64-F2-U02",
-      "kind": "unit",
-      "building": "B64",
-      "floor_id": "B64-F2"
-    },
-    {
-      "id": "B64-F3",
-      "kind": "floor",
-      "building": "B64",
-      "floor_id": "B64-F3"
+      "building": "B52",
+      "floor_id": "B52-F4"
     }
   ]
 }

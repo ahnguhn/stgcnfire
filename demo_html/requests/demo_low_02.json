@@ -1,6 +1,6 @@
 {
   "request_id": "demo_low_02",
-  "description": "[하위 2] test 샘플 12480 · t0 0분 · 기상 M23 · 칸 F1 0.000 · 60분 내 새 착화 정답 2 / 예측 0",
+  "description": "[하위 2] test 샘플 12484 · t0 0분 · 기상 M29 · 칸 F1 0.000 · 60분 내 새 착화 정답 0 / 예측 1",
   "ignition_nodes": [
     "B24-F1"
   ],
@@ -8,17 +8,17 @@
   "weather": {
     "wind_speed_ms": 6.0,
     "wind_dir_deg": 45.0,
-    "rh_pct": 30.0
+    "rh_pct": 90.0
   },
   "pick": {
     "group": "하위",
     "rank": 2,
     "split": "test",
-    "sample_id": 12480,
+    "sample_id": 12484,
     "t0_s": 0,
-    "weather_code": "M23",
+    "weather_code": "M29",
     "f1": 0.0,
-    "n_label_new_60min": 2,
-    "n_pred_new_60min": 0
+    "n_label_new_60min": 0,
+    "n_pred_new_60min": 1
   }
 }
